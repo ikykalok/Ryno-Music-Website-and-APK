@@ -112,14 +112,8 @@ export function FeaturesShowcase({ className = "" }: { className?: string }) {
           </span>
         </div>
 
-        {/* 8 Pastel Feature Cards Grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-            gap: "20px",
-          }}
-        >
+        {/* 8 Pastel Feature Cards Grid (4x2 on Desktop) */}
+        <div className="np-features-grid">
           {FEATURES.map((feat) => (
             <div
               key={feat.id}
