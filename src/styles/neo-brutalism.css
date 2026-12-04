@@ -216,21 +216,12 @@
   border-radius: 9999px;
 }
 
-/* ─── Phone Mockup Frame & Infinite Marquee (Screenshot Showcase) ──────── */
-@keyframes np-marquee-rtl {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
+/* ─── Slim-Bezel Tilted Phone Mockup & rAF Marquee (Screenshot Showcase) ─ */
 .neo-pastel-scope .np-marquee-viewport {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 24px 0 32px 0;
+  padding: 48px 0 56px 0;
 }
 
 .neo-pastel-scope .np-marquee-fade-left,
@@ -239,7 +230,7 @@
   top: 0;
   bottom: 0;
   width: clamp(28px, 6vw, 96px);
-  z-index: 10;
+  z-index: 20;
   pointer-events: none;
 }
 
@@ -255,57 +246,96 @@
 
 .neo-pastel-scope .np-marquee-track {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 28px;
   width: max-content;
-  animation: np-marquee-rtl 36s linear infinite;
   will-change: transform;
 }
 
-.neo-pastel-scope .np-marquee-viewport:hover .np-marquee-track,
-.neo-pastel-scope .np-marquee-viewport:focus-within .np-marquee-track {
-  animation-play-state: paused;
-}
-
-.neo-pastel-scope .np-phone-frame {
-  background-color: var(--np-white);
-  border: 2.5px solid #111111;
-  border-radius: 28px;
-  padding: 10px 10px 14px 10px;
-  box-shadow: 5px 6px 0px #111111;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+.neo-pastel-scope .np-phone-slim {
+  position: relative;
   flex: 0 0 auto;
-  width: 246px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.neo-pastel-scope .np-phone-frame:hover {
-  transform: translateY(-8px);
-  box-shadow: 7px 8px 0px #111111;
-}
-
-.neo-pastel-scope .np-phone-speaker {
-  width: 48px;
-  height: 5px;
-  border-radius: 9999px;
+  width: 228px;
   background-color: #111111;
-  margin-bottom: 8px;
-  opacity: 0.85;
+  padding: 6px;
+  border-radius: 30px;
+  border: 2px solid #111111;
+  box-shadow: 6px 8px 0px rgba(17, 17, 17, 0.85);
+  transform: rotate(-4deg) scale(1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  z-index: 1;
+  cursor: pointer;
 }
 
-.neo-pastel-scope .np-phone-screen {
+.neo-pastel-scope .np-phone-slim:hover,
+.neo-pastel-scope .np-phone-slim.is-hovered {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow: 10px 12px 0px rgba(17, 17, 17, 0.92);
+  z-index: 30;
+}
+
+.neo-pastel-scope .np-phone-slim-screen {
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 19.5;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  border: 1.5px solid #111111;
   background-color: #111111;
 }
 
+.neo-pastel-scope .np-phone-punchhole {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background-color: #111111;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  z-index: 10;
+  pointer-events: none;
+}
+
 /* ─── Responsive Grids ────────────────────────────────────────────────── */
+.neo-pastel-scope .np-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .neo-pastel-scope .np-intro-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .neo-pastel-scope .np-intro-left {
+    grid-column: span 7 / span 7;
+  }
+  .neo-pastel-scope .np-intro-right {
+    grid-column: span 5 / span 5;
+  }
+}
+
+.neo-pastel-scope .np-bento-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.neo-pastel-scope .np-bento-mini {
+  border: 2px solid #111111;
+  border-radius: 18px;
+  box-shadow: 3px 4px 0px #111111;
+  padding: 16px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.neo-pastel-scope .np-bento-mini:hover {
+  transform: translate(-1px, -2px) rotate(0deg) !important;
+  box-shadow: 4px 5px 0px #111111;
+}
+
 .neo-pastel-scope .np-features-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));

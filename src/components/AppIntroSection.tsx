@@ -1,95 +1,176 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Download, ShieldCheck, Sparkles } from "lucide-react";
+import { Download, ShieldCheck, Sparkles, Ban, Headphones, Mic2, Code2 } from "lucide-react";
 
 export function AppIntroSection() {
+  const [latestTag, setLatestTag] = useState<string>("v.1.4.9");
+
+  useEffect(() => {
+    fetch("/api/latest-release")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.tag) setLatestTag(data.tag);
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <section className="np-section np-section--first" aria-label="Ryno Music Introduction">
       <div className="np-container">
         <div
           className="np-card np-card--major np-card--yellow"
           style={{
-            padding: "clamp(28px, 5vw, 56px)",
-            display: "flex",
-            flexDirection: "column",
-            gap: "28px",
+            padding: "clamp(28px, 4.5vw, 52px)",
+            borderRadius: "28px",
+            boxShadow: "6px 6px 0px #111111",
+            backgroundImage: "radial-gradient(rgba(17, 17, 17, 0.08) 1.25px, transparent 1.25px)",
+            backgroundSize: "18px 18px",
           }}
         >
-          {/* Top Row: Chunky App Logo + Eyebrow Pill */}
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "20px",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-              <div
-                style={{
-                  width: "76px",
-                  height: "76px",
-                  borderRadius: "20px",
-                  border: "2.5px solid #111111",
-                  boxShadow: "4px 5px 0px #111111",
-                  overflow: "hidden",
-                  backgroundColor: "#FFFFFF",
-                  flexShrink: 0,
-                }}
-              >
-                <Image
-                  src="/assets/app-icon.png"
-                  alt="Ryno Music App Logo"
-                  width={76}
-                  height={76}
-                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                />
-              </div>
-              <div>
-                <span className="np-pill np-pill--white" style={{ marginBottom: "8px" }}>
-                  <Sparkles size={14} strokeWidth={2.4} />
-                  Open-Source Android Client
-                </span>
-                <div style={{ fontSize: "0.9rem", fontWeight: 700, color: "#111111", marginTop: "4px" }}>
-                  Ryno Music · Zero Ads · Offline Ready
+          <div className="np-intro-grid">
+            {/* LEFT COLUMN: Brand Badge, Headline, Description, CTAs */}
+            <div className="np-intro-left" style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                <div
+                  style={{
+                    width: "72px",
+                    height: "72px",
+                    borderRadius: "20px",
+                    border: "2.5px solid #111111",
+                    boxShadow: "4px 5px 0px #111111",
+                    overflow: "hidden",
+                    backgroundColor: "#FFFFFF",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Image
+                    src="/assets/app-icon.png"
+                    alt="Ryno Music App Logo"
+                    width={72}
+                    height={72}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  />
                 </div>
+                <div>
+                  <span className="np-pill np-pill--white" style={{ marginBottom: "6px" }}>
+                    <Sparkles size={13} strokeWidth={2.4} />
+                    Open-Source Android Client
+                  </span>
+                  <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "#111111", marginTop: "4px" }}>
+                    Ryno Music • Zero Ads • Offline Ready
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h2 className="np-title" style={{ marginBottom: "12px" }}>
+                  Your entire music world, stripped of ads and clutter.
+                </h2>
+                <p className="np-subtitle" style={{ fontSize: "1.02rem" }}>
+                  Stream lossless audio, save playlists for offline playback, and sing along with real-time synced lyrics in one fast, open-source Android app.
+                </p>
+              </div>
+
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px" }}>
+                <a
+                  href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest"
+                  data-download-apk
+                  className="np-btn"
+                  style={{
+                    backgroundColor: "#111111",
+                    color: "#FFFFFF",
+                    fontSize: "0.98rem",
+                    padding: "13px 26px",
+                  }}
+                >
+                  <Download size={18} strokeWidth={2.4} />
+                  Download App
+                </a>
+
+                <Link
+                  href="/virustotal"
+                  className="np-btn np-btn--mint"
+                  style={{ fontSize: "0.95rem", padding: "12px 22px" }}
+                >
+                  <ShieldCheck size={18} strokeWidth={2.4} />
+                  VirusTotal Verified
+                </Link>
               </div>
             </div>
 
-            <span className="np-pill np-pill--dark">
-              Android 6.0+ · Free Forever
-            </span>
-          </div>
+            {/* RIGHT COLUMN: Dark Pill + 2x2 Bento Highlights Cluster */}
+            <div className="np-intro-right" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                <span className="np-pill np-pill--dark">
+                  Android 6.0+ • Free Forever
+                </span>
+              </div>
 
-          {/* Headline & Tagline */}
-          <div style={{ maxWidth: "740px" }}>
-            <h2 className="np-title" style={{ marginBottom: "14px" }}>
-              Your entire music world, stripped of ads and clutter.
-            </h2>
-            <p className="np-subtitle">
-              Stream lossless audio, save playlists for offline playback, sing along with real-time synced lyrics, and host live Listen Together sessions — all in one fast, open-source Android app.
-            </p>
-          </div>
+              <div className="np-bento-2x2">
+                <div
+                  className="np-bento-mini"
+                  style={{ backgroundColor: "#DCF7E5", transform: "rotate(-1deg)" }}
+                >
+                  <div className="np-icon-box" style={{ width: "36px", height: "36px", marginBottom: "10px" }}>
+                    <Ban size={18} strokeWidth={2.3} />
+                  </div>
+                  <div style={{ fontSize: "1.08rem", fontWeight: 800, color: "#111111", marginBottom: "2px" }}>
+                    0% Ads
+                  </div>
+                  <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#27272A", lineHeight: 1.35 }}>
+                    Forever free, zero trackers
+                  </div>
+                </div>
 
-          {/* Primary CTA Row */}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px" }}>
-            <a
-              href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest"
-              data-download-apk
-              className="np-btn np-btn--white"
-              style={{ fontSize: "1rem", padding: "14px 28px" }}
-            >
-              <Download size={18} strokeWidth={2.4} />
-              Download App
-            </a>
+                <div
+                  className="np-bento-mini"
+                  style={{ backgroundColor: "#EAE0FF", transform: "rotate(1deg)" }}
+                >
+                  <div className="np-icon-box" style={{ width: "36px", height: "36px", marginBottom: "10px" }}>
+                    <Headphones size={18} strokeWidth={2.3} />
+                  </div>
+                  <div style={{ fontSize: "1.08rem", fontWeight: 800, color: "#111111", marginBottom: "2px" }}>
+                    Lossless
+                  </div>
+                  <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#27272A", lineHeight: 1.35 }}>
+                    High-bitrate &amp; offline caching
+                  </div>
+                </div>
 
-            <Link href="/virustotal" className="np-btn np-btn--mint" style={{ fontSize: "0.95rem", padding: "13px 22px" }}>
-              <ShieldCheck size={18} strokeWidth={2.4} />
-              VirusTotal Verified
-            </Link>
+                <div
+                  className="np-bento-mini"
+                  style={{ backgroundColor: "#FFE0EC", transform: "rotate(1deg)" }}
+                >
+                  <div className="np-icon-box" style={{ width: "36px", height: "36px", marginBottom: "10px" }}>
+                    <Mic2 size={18} strokeWidth={2.3} />
+                  </div>
+                  <div style={{ fontSize: "1.08rem", fontWeight: 800, color: "#111111", marginBottom: "2px" }}>
+                    Live Lyrics
+                  </div>
+                  <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#27272A", lineHeight: 1.35 }}>
+                    Real-time synced scrolling
+                  </div>
+                </div>
+
+                <div
+                  className="np-bento-mini"
+                  style={{ backgroundColor: "#FFFFFF", transform: "rotate(-1deg)" }}
+                >
+                  <div className="np-icon-box" style={{ width: "36px", height: "36px", marginBottom: "10px" }}>
+                    <Code2 size={18} strokeWidth={2.3} />
+                  </div>
+                  <div style={{ fontSize: "1.08rem", fontWeight: 800, color: "#111111", marginBottom: "2px" }}>
+                    Open Source
+                  </div>
+                  <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#27272A", lineHeight: 1.35 }}>
+                    Latest {latestTag} APK
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

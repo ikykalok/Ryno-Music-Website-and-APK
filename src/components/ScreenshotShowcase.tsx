@@ -1,32 +1,90 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { Smartphone } from "lucide-react";
+import { ChevronLeft, ChevronRight, Smartphone } from "lucide-react";
 
 interface AppScreenshot {
   id: string;
   name: string;
-  pillTone: string;
   src: string;
 }
 
 const APP_SCREENSHOTS: AppScreenshot[] = [
-  { id: "home-feed", name: "Home", pillTone: "np-pill--yellow", src: "/screenshots/app/home-feed-discover.png" },
-  { id: "now-playing", name: "Now Playing", pillTone: "np-pill--mint", src: "/screenshots/app/now-playing-player.png" },
-  { id: "synced-lyrics", name: "Synced Lyrics", pillTone: "np-pill--peach", src: "/screenshots/app/synced-lyrics-view.png" },
-  { id: "fullscreen-lyrics", name: "Karaoke Mode", pillTone: "np-pill--lavender", src: "/screenshots/app/fullscreen-lyrics.png" },
-  { id: "music-library", name: "Library", pillTone: "np-pill--sky", src: "/screenshots/app/library-overview.png" },
-  { id: "curated-playlists", name: "Playlists", pillTone: "np-pill--blush", src: "/screenshots/app/playlists-collection.png" },
-  { id: "playlist-details", name: "Tracklist", pillTone: "np-pill--yellow", src: "/screenshots/app/playlist-detailed-view.png" },
-  { id: "track-queue", name: "Smart Queue", pillTone: "np-pill--mint", src: "/screenshots/app/playlist-tracklist.png" },
-  { id: "instant-search", name: "Instant Search", pillTone: "np-pill--peach", src: "/screenshots/app/instant-search-suggestions.png" },
-  { id: "search-filters", name: "Catalog", pillTone: "np-pill--sky", src: "/screenshots/app/filtered-search-results.png" },
-  { id: "top-charts", name: "Top Charts", pillTone: "np-pill--lavender", src: "/screenshots/app/top-charts-apple-music.png" },
+  { id: "home-feed", name: "Home", src: "/screenshots/app/home-feed-discover.png" },
+  { id: "now-playing", name: "Now Playing", src: "/screenshots/app/now-playing-player.png" },
+  { id: "synced-lyrics", name: "Synced Lyrics", src: "/screenshots/app/synced-lyrics-view.png" },
+  { id: "fullscreen-lyrics", name: "Karaoke Mode", src: "/screenshots/app/fullscreen-lyrics.png" },
+  { id: "music-library", name: "Library", src: "/screenshots/app/library-overview.png" },
+  { id: "curated-playlists", name: "Playlists", src: "/screenshots/app/playlists-collection.png" },
+  { id: "playlist-details", name: "Tracklist", src: "/screenshots/app/playlist-detailed-view.png" },
+  { id: "track-queue", name: "Smart Queue", src: "/screenshots/app/playlist-tracklist.png" },
+  { id: "instant-search", name: "Instant Search", src: "/screenshots/app/instant-search-suggestions.png" },
+  { id: "search-filters", name: "Catalog", src: "/screenshots/app/filtered-search-results.png" },
+  { id: "top-charts", name: "Top Charts", src: "/screenshots/app/top-charts-apple-music.png" },
 ];
 
-const MARQUEE_ITEMS = [...APP_SCREENSHOTS, ...APP_SCREENSHOTS];
+const MARQUEE_ITEMS = [...APP_SCREENSHOTS, ...APP_SCREENSHOTS, ...APP_SCREENSHOTS];
+const CARD_WIDTH = 228;
+const CARD_GAP = 28;
+const STEP_PX = CARD_WIDTH + CARD_GAP; // 256px per card
+const SET_WIDTH = APP_SCREENSHOTS.length * STEP_PX;
+const SPEED_PX_PER_SEC = 52;
 
 export function ScreenshotShowcase({ className = "" }: { className?: string }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef<number>(SET_WIDTH); // Start at middle set for seamless backward/forward stepping
+  const targetOffsetRef = useRef<number | null>(null);
+  const isPausedRef = useRef<boolean>(false);
+  const isArrowHoveredRef = useRef<boolean>(false);
+  const lastTimeRef = useRef<number>(0);
+
+  useEffect(() => {
+    let rafId: number;
+
+    const wrapOffset = (val: number) => {
+      // Keep offset cleanly within [SET_WIDTH, SET_WIDTH * 2)
+      let wrapped = val;
+      while (wrapped >= SET_WIDTH * 2) wrapped -= SET_WIDTH;
+      while (wrapped < SET_WIDTH) wrapped += SET_WIDTH;
+      return wrapped;
+    };
+
+    const tick = (now: number) => {
+      if (!lastTimeRef.current) lastTimeRef.current = now;
+      const dt = Math.min((now - lastTimeRef.current) / 1000, 0.05);
+      lastTimeRef.current = now;
+
+      if (targetOffsetRef.current !== null) {
+        // Smoothly ease toward arrow-stepped target
+        const diff = targetOffsetRef.current - offsetRef.current;
+        if (Math.abs(diff) < 0.8) {
+          offsetRef.current = wrapOffset(targetOffsetRef.current);
+          targetOffsetRef.current = null;
+        } else {
+          offsetRef.current += diff * Math.min(1, dt * 10);
+        }
+      } else if (!isPausedRef.current && !isArrowHoveredRef.current) {
+        // Continuous right-to-left movement
+        offsetRef.current = wrapOffset(offsetRef.current + SPEED_PX_PER_SEC * dt);
+      }
+
+      if (trackRef.current) {
+        trackRef.current.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  const handleStep = (direction: "prev" | "next") => {
+    const base = targetOffsetRef.current !== null ? targetOffsetRef.current : offsetRef.current;
+    targetOffsetRef.current = direction === "next" ? base + STEP_PX : base - STEP_PX;
+  };
+
   return (
     <section
       id="screenshots"
@@ -34,8 +92,8 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
       style={{ paddingLeft: 0, paddingRight: 0 }}
       aria-label="App Screenshots Showcase"
     >
-      {/* Header Row inside container */}
-      <div className="np-container" style={{ paddingLeft: "24px", paddingRight: "24px", marginBottom: "12px" }}>
+      {/* Header Row with Chunky Circular Arrow Buttons */}
+      <div className="np-container" style={{ paddingLeft: "24px", paddingRight: "24px", marginBottom: "8px" }}>
         <div
           style={{
             display: "flex",
@@ -53,44 +111,58 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
             <h2 className="np-title">See it in action.</h2>
           </div>
 
-          <span className="np-pill np-pill--white">
-            Hover to Pause
-          </span>
+          {/* Chunky Neo-Brutalist Circular Arrow Buttons */}
+          <div
+            style={{ display: "flex", alignItems: "center", gap: "12px" }}
+            onMouseEnter={() => { isArrowHoveredRef.current = true; }}
+            onMouseLeave={() => { isArrowHoveredRef.current = false; }}
+          >
+            <button
+              type="button"
+              onClick={() => handleStep("prev")}
+              aria-label="Previous screenshot"
+              className="np-btn np-btn--white np-btn-icon"
+              style={{ boxShadow: "3px 3px 0px #111111" }}
+            >
+              <ChevronLeft size={20} strokeWidth={2.5} />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleStep("next")}
+              aria-label="Next screenshot"
+              className="np-btn np-btn-icon"
+              style={{ boxShadow: "3px 3px 0px #111111" }}
+            >
+              <ChevronRight size={20} strokeWidth={2.5} />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Edge-to-Edge Infinite Right-to-Left Marquee */}
+      {/* Edge-to-Edge rAF Marquee Viewport */}
       <div className="np-marquee-viewport">
         <div className="np-marquee-fade-left" aria-hidden="true" />
         <div className="np-marquee-fade-right" aria-hidden="true" />
 
-        <div className="np-marquee-track">
+        <div ref={trackRef} className="np-marquee-track">
           {MARQUEE_ITEMS.map((shot, idx) => (
-            <div key={`${shot.id}-${idx}`} className="np-phone-frame">
-              <div className="np-phone-speaker" aria-hidden="true" />
-              <div className="np-phone-screen">
+            <div
+              key={`${shot.id}-${idx}`}
+              className="np-phone-slim"
+              onMouseEnter={() => { isPausedRef.current = true; }}
+              onMouseLeave={() => { isPausedRef.current = false; }}
+              onTouchStart={() => { isPausedRef.current = true; }}
+              onTouchEnd={() => { isPausedRef.current = false; }}
+            >
+              <div className="np-phone-slim-screen">
+                <div className="np-phone-punchhole" aria-hidden="true" />
                 <Image
                   src={shot.src}
                   alt={shot.name}
                   fill
-                  sizes="246px"
+                  sizes="228px"
                   style={{ objectFit: "cover" }}
                 />
-              </div>
-              <div style={{ marginTop: "12px" }}>
-                <span
-                  className={`np-pill ${shot.pillTone}`}
-                  style={{
-                    border: "1.5px solid #111111",
-                    boxShadow: "2px 2px 0px #111111",
-                    padding: "4px 14px",
-                    fontSize: "0.75rem",
-                    textTransform: "none",
-                    letterSpacing: "0.01em",
-                  }}
-                >
-                  {shot.name}
-                </span>
               </div>
             </div>
           ))}

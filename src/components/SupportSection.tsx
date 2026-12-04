@@ -52,7 +52,63 @@ export function SupportSection({ className = "" }: { className?: string }) {
       <div id="support" style={{ position: "relative", top: "-90px" }} aria-hidden="true" />
       <div className="np-container">
         <div className="np-support-grid">
-          {/* Card 1: Download & Support */}
+          {/* Card 1 (LEFT): About Alok */}
+          <div
+            className="np-card np-card--major np-card--lavender"
+            style={{
+              padding: "clamp(26px, 4vw, 40px)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              gap: "24px",
+            }}
+          >
+            <div>
+              <span className="np-pill np-pill--white" style={{ marginBottom: "14px" }}>
+                <Sparkles size={14} strokeWidth={2.4} />
+                Built By A Student
+              </span>
+              <h2
+                className="np-title"
+                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)", marginBottom: "12px" }}
+              >
+                Hi, I&apos;m Alok.
+              </h2>
+              <p className="np-subtitle" style={{ fontSize: "0.98rem" }}>
+                I&apos;m a student and independent developer who built Ryno Music out of a passion for clean, ad-free, distraction-free music listening on Android — combining thoughtful design, fast performance, and open development without corporate clutter.
+              </p>
+            </div>
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
+              <a
+                href="https://github.com/ikykalok"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="np-btn np-btn--white"
+                style={{ padding: "11px 20px", fontSize: "0.92rem" }}
+              >
+                <GithubIcon />
+                GitHub
+              </a>
+
+              <a
+                href="https://www.instagram.com/ikyk.alok?cnvx=aW5xdm51YTF4Yjh3"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="np-btn"
+                style={{
+                  backgroundColor: "#FFE0EC",
+                  padding: "11px 20px",
+                  fontSize: "0.92rem",
+                }}
+              >
+                <InstagramIcon />
+                Instagram
+              </a>
+            </div>
+          </div>
+
+          {/* Card 2 (RIGHT): Download & Support */}
           <div
             className="np-card np-card--major np-card--mint"
             style={{
@@ -114,62 +170,6 @@ export function SupportSection({ className = "" }: { className?: string }) {
                 {copied ? <Check size={15} strokeWidth={2.5} /> : <Copy size={15} strokeWidth={2.4} />}
                 {copied ? "UPI Copied!" : `Support (${upiId})`}
               </button>
-            </div>
-          </div>
-
-          {/* Card 2: About Alok */}
-          <div
-            className="np-card np-card--major np-card--lavender"
-            style={{
-              padding: "clamp(26px, 4vw, 40px)",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              gap: "24px",
-            }}
-          >
-            <div>
-              <span className="np-pill np-pill--white" style={{ marginBottom: "14px" }}>
-                <Sparkles size={14} strokeWidth={2.4} />
-                Built By A Student
-              </span>
-              <h2
-                className="np-title"
-                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)", marginBottom: "12px" }}
-              >
-                Hi, I&apos;m Alok.
-              </h2>
-              <p className="np-subtitle" style={{ fontSize: "0.98rem" }}>
-                I&apos;m a student and independent developer who built Ryno Music out of a passion for clean, ad-free, distraction-free music listening on Android — combining thoughtful design, fast performance, and open development without corporate clutter.
-              </p>
-            </div>
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
-              <a
-                href="https://github.com/ikykalok"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="np-btn np-btn--white"
-                style={{ padding: "11px 20px", fontSize: "0.92rem" }}
-              >
-                <GithubIcon />
-                GitHub
-              </a>
-
-              <a
-                href="https://www.instagram.com/ikyk.alok?cnvx=aW5xdm51YTF4Yjh3"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="np-btn"
-                style={{
-                  backgroundColor: "#FFE0EC",
-                  padding: "11px 20px",
-                  fontSize: "0.92rem",
-                }}
-              >
-                <InstagramIcon />
-                Instagram
-              </a>
             </div>
           </div>
         </div>
