@@ -23,120 +23,136 @@ export function GlobalFooter() {
   };
 
   return (
-    <footer className="lg-footer" role="contentinfo">
-      <div className="lg-footer-container">
-        {/* Main 3-column top row */}
-        <div className="lg-footer-grid">
+    <footer className="nb-footer" role="contentinfo">
+      <div className="nb-container">
+        <div className="nb-footer-grid">
           {/* Col 1: Brand Info */}
-          <div className="lg-footer-brand-col">
+          <div>
             <Link
               href="/#top"
               onClick={(e) => handleScrollClick("top", e)}
-              className="lg-footer-brand-header"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 12,
+                textDecoration: "none",
+                color: "var(--nb-black)",
+                marginBottom: 14,
+              }}
             >
-              <div className="lg-footer-icon-wrap">
-                <Image
-                  src="/assets/app-icon.png"
-                  alt="Ryno Music Icon"
-                  width={42}
-                  height={42}
-                  className="lg-footer-app-icon"
-                />
-              </div>
-              <span className="lg-footer-brand-name">Ryno Music</span>
+              <Image
+                src="/assets/app-icon.png"
+                alt="Ryno Music Icon"
+                width={44}
+                height={44}
+                style={{
+                  borderRadius: "12px",
+                  border: "2.5px solid var(--nb-black)",
+                  boxShadow: "3px 3px 0 var(--nb-black)",
+                }}
+              />
+              <span style={{ fontSize: "1.4rem", fontWeight: 800, letterSpacing: "-0.02em" }}>
+                Ryno Music
+              </span>
             </Link>
-            <p className="lg-footer-brand-desc">
-              A modern, ad-free third-party YouTube Music client. Experience
-              lossless audio streaming, synchronized lyrics, and offline playback.
+            <p style={{ margin: "0 0 18px 0", fontSize: "0.95rem", fontWeight: 500, lineHeight: 1.6, maxWidth: 380 }}>
+              A modern, ad-free third-party YouTube Music client. Experience lossless audio streaming, synchronized lyrics, and offline playback.
             </p>
-            <div className="lg-footer-social-row">
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
               <a
                 href="https://github.com/ikykalok"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="lg-footer-social-pill"
-                aria-label="GitHub Profile"
+                className="nb-btn nb-btn--white"
+                style={{ padding: "8px 14px", fontSize: "0.84rem" }}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                </svg>
-                <span>GitHub</span>
+                GitHub
               </a>
               <a
                 href="https://www.instagram.com/ikyk.alok"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="lg-footer-social-pill"
-                aria-label="Instagram Profile"
+                className="nb-btn nb-btn--pink"
+                style={{ padding: "8px 14px", fontSize: "0.84rem" }}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-                <span>Instagram</span>
+                Instagram
               </a>
               <a
                 href="https://x.com/ikykAlok"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="lg-footer-social-pill"
-                aria-label="X Profile"
+                className="nb-btn nb-btn--blue"
+                style={{ padding: "8px 14px", fontSize: "0.84rem" }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-                <span>X / Twitter</span>
-              </a>
-              <a
-                href="https://buymeacoffee.com/ikyk"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lg-footer-social-pill lg-bmac-pill"
-                aria-label="Buy Me a Coffee"
-              >
-                <span>☕ Buy Me a Coffee</span>
+                X / Twitter
               </a>
             </div>
           </div>
 
-          {/* Col 2: External & Legal Links */}
-          <div className="lg-footer-links-col">
-            <h4 className="lg-footer-col-title">Resources &amp; Legal</h4>
-            <ul className="lg-footer-link-list">
-              <li>
-                <a
-                  href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lg-footer-link lg-highlight-link"
-                  data-download-apk
-                >
-                  Download App (APK)
-                </a>
-              </li>
-              <li>
-                <Link href="/privacy-policy" className="lg-footer-link">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="lg-footer-link">
-                  Terms &amp; Conditions
-                </Link>
-              </li>
-              <li>
-                <Link href="/virustotal" className="lg-footer-link">
-                  VirusTotal Security Scan
-                </Link>
-              </li>
-            </ul>
+          {/* Col 2: Explore */}
+          <div>
+            <h3 style={{ margin: "0 0 14px 0", fontSize: "0.82rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+              Explore
+            </h3>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <Link href="/#screenshots" onClick={(e) => handleScrollClick("screenshots", e)} className="nb-footer-link">
+                Screenshots
+              </Link>
+              <Link href="/#features" onClick={(e) => handleScrollClick("features", e)} className="nb-footer-link">
+                Features
+              </Link>
+              <Link href="/#faq" onClick={(e) => handleScrollClick("faq", e)} className="nb-footer-link">
+                FAQ
+              </Link>
+              <Link href="/#about" onClick={(e) => handleScrollClick("about", e)} className="nb-footer-link">
+                About &amp; Support
+              </Link>
+            </div>
+          </div>
+
+          {/* Col 3: Legal & Security */}
+          <div>
+            <h3 style={{ margin: "0 0 14px 0", fontSize: "0.82rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+              Legal &amp; Security
+            </h3>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <Link href="/privacy-policy" className="nb-footer-link">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="nb-footer-link">
+                Terms &amp; Conditions
+              </Link>
+              <Link href="/virustotal" className="nb-footer-link">
+                VirusTotal Security Scan
+              </Link>
+              <a
+                href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-download-apk="true"
+                className="nb-footer-link"
+              >
+                Download APK
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Footer Bottom Bar */}
-        <div className="lg-footer-bottom">
-          <p className="lg-footer-copy">© 2026 Ryno Music. All rights reserved.</p>
+        <div
+          style={{
+            borderTop: "2.5px solid var(--nb-black)",
+            paddingTop: 20,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 12,
+            fontSize: "0.86rem",
+            fontWeight: 700,
+          }}
+        >
+          <span>© 2026 Ryno Music. Built by Alok.</span>
+          <span>Open-source · Ad-free · Privacy-first</span>
         </div>
       </div>
     </footer>

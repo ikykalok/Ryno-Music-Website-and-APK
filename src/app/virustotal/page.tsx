@@ -1,5 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import {
+  ContentContainer,
+  NeoBrutalistCard,
+  StatusCard,
+  InformationCard,
+  NeoBrutalistButton,
+} from "@/components/neo/NeoPrimitives";
 
 export const metadata: Metadata = {
   title: "VirusTotal Security Scan — Ryno Music",
@@ -21,153 +28,107 @@ const APK_INFO = {
 
 export default function VirusTotalPage() {
   return (
-    <div className="lg-page-wrapper">
-      {/* Background Pastel Atmosphere */}
-      <div className="lg-page-bg-blobs" aria-hidden="true">
-        <div className="lg-blob lg-blob-1" />
-        <div className="lg-blob lg-blob-2" />
-        <div className="lg-blob lg-blob-3" />
-      </div>
-
-      <div className="lg-page-container">
+    <main className="nb-page">
+      <ContentContainer>
         {/* Header Hero */}
-        <section className="lg-features-hero-card">
-          <div className="lg-hero-badges-row">
-            <span className="lg-pill-badge">
-              <span className="lg-pill-dot" />
+        <NeoBrutalistCard tone="lavender" style={{ marginBottom: 28 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 18 }}>
+            <span className="nb-badge nb-badge--yellow">
+              <span className="nb-badge-dot" aria-hidden="true" />
               INDEPENDENT SECURITY AUDIT
             </span>
-            <span className="lg-location-pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+            <span className="nb-badge nb-badge--mint">
               0 / 70+ Detections
             </span>
           </div>
 
-          <h1 className="lg-page-headline">
-            VirusTotal
-            <br />
-            <span>Security Verification</span>
+          <h1 className="nb-title" style={{ marginBottom: 14 }}>
+            VirusTotal Security Verification
           </h1>
-
-          <p className="lg-page-subhead">
+          <p className="nb-subtitle">
             Transparency, privacy, and user safety are non-negotiable. Inspect the verified cryptographic SHA-256 hash and multi-engine security audit for the official release package.
           </p>
-        </section>
+        </NeoBrutalistCard>
 
-        {/* Security Summary Glass Card */}
-        <section className="lg-content-card">
-          <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", marginBottom: 28 }}>
-            <div
-              style={{
-                width: 64,
-                height: 64,
-                borderRadius: 20,
-                background: "rgba(220, 252, 231, 0.9)",
-                border: "1px solid rgba(134, 239, 172, 0.8)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#16a34a",
-                boxShadow: "0 8px 20px rgba(22, 163, 74, 0.15)",
-                flexShrink: 0,
-              }}
-            >
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11 14 15 10" />
-              </svg>
-            </div>
-            <div style={{ flex: 1, minWidth: 260 }}>
-              <h2 style={{ fontSize: "1.5rem", fontWeight: 700, margin: "0 0 6px 0", color: "var(--lg-text-main)" }}>
-                {APK_INFO.scanStatus}
-              </h2>
-              <p style={{ margin: 0, color: "var(--lg-text-muted)", fontSize: "0.96rem", lineHeight: 1.5 }}>
-                Audited across 70+ leading antivirus engines and security databases with zero malware, spyware, trojans, or adware findings.
-              </p>
-            </div>
-            <a
+        {/* Status Card */}
+        <StatusCard
+          tone="mint"
+          icon={
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+          }
+          title={APK_INFO.scanStatus}
+          description="Audited across 70+ leading antivirus engines and security databases with zero malware, spyware, trojans, or adware findings."
+          action={
+            <NeoBrutalistButton
               href={APK_INFO.virusTotalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="lg-action-btn lg-btn-glass"
-              style={{ flexShrink: 0 }}
+              tone="white"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
-              <span>View Live VirusTotal Report</span>
-            </a>
+              View Live VirusTotal Report
+            </NeoBrutalistButton>
+          }
+        />
+
+        {/* Specifications Grid */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: 20,
+            marginBottom: 28,
+          }}
+        >
+          <InformationCard title="File Name" value={APK_INFO.fileName} tone="yellow" />
+          <InformationCard title="Version" value={APK_INFO.version} tone="blue" />
+          <InformationCard title="File Size" value={APK_INFO.fileSize} tone="pink" />
+          <InformationCard title="Target Platform" value={APK_INFO.targetOs} tone="peach" />
+        </div>
+
+        {/* SHA-256 Hash Card */}
+        <NeoBrutalistCard tone="white" style={{ marginBottom: 28 }}>
+          <div style={{ fontSize: "0.78rem", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--nb-muted)", marginBottom: 10 }}>
+            Cryptographic SHA-256 Hash
           </div>
+          <code
+            style={{
+              display: "block",
+              wordBreak: "break-all",
+              backgroundColor: "var(--nb-cream)",
+              padding: "14px 16px",
+              borderRadius: "12px",
+              fontSize: "0.9rem",
+              fontWeight: 700,
+              color: "var(--nb-black)",
+              border: "2px solid var(--nb-black)",
+            }}
+          >
+            {APK_INFO.sha256}
+          </code>
+          <p style={{ fontSize: "0.88rem", fontWeight: 500, color: "var(--nb-muted)", marginTop: 12, marginBottom: 0 }}>
+            Verify this checksum on Windows via <code>Get-FileHash Ryno-Music.apk</code> or on macOS/Linux via <code>sha256sum Ryno-Music.apk</code>.
+          </p>
+        </NeoBrutalistCard>
 
-          {/* Specifications Grid */}
-          <div className="lg-skills-grid" style={{ marginTop: 30 }}>
-            <div className="lg-skill-glass-card">
-              <span className="lg-skill-badge">File Name</span>
-              <p style={{ marginTop: 12, fontWeight: 700, fontFamily: "monospace", fontSize: "1rem" }}>
-                {APK_INFO.fileName}
-              </p>
-            </div>
-
-            <div className="lg-skill-glass-card">
-              <span className="lg-skill-badge">Version</span>
-              <p style={{ marginTop: 12, fontWeight: 700, fontSize: "1.05rem" }}>
-                {APK_INFO.version}
-              </p>
-            </div>
-
-            <div className="lg-skill-glass-card">
-              <span className="lg-skill-badge">File Size</span>
-              <p style={{ marginTop: 12, fontWeight: 700, fontSize: "1.05rem" }}>
-                {APK_INFO.fileSize}
-              </p>
-            </div>
-
-            <div className="lg-skill-glass-card">
-              <span className="lg-skill-badge">Target Platform</span>
-              <p style={{ marginTop: 12, fontWeight: 700, fontSize: "1.05rem" }}>
-                {APK_INFO.targetOs}
-              </p>
-            </div>
-          </div>
-
-          {/* SHA-256 Box */}
-          <div style={{ marginTop: 30, padding: 24, borderRadius: 20, background: "rgba(255, 255, 255, 0.7)", border: "1px solid rgba(199, 210, 254, 0.8)" }}>
-            <span style={{ fontSize: "0.78rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--lg-accent-indigo)", display: "block", marginBottom: 8 }}>
-              Cryptographic SHA-256 Hash
-            </span>
-            <code style={{ display: "block", wordBreak: "break-all", background: "rgba(15, 23, 42, 0.05)", padding: "12px 16px", borderRadius: 12, fontSize: "0.88rem", color: "#1e293b", border: "1px solid rgba(226, 232, 240, 0.9)" }}>
-              {APK_INFO.sha256}
-            </code>
-            <p style={{ fontSize: "0.85rem", color: "var(--lg-text-dim)", marginTop: 12, marginBottom: 0 }}>
-              Verify this checksum on Windows via <code>Get-FileHash Ryno-Music.apk</code> or on macOS/Linux via <code>sha256sum Ryno-Music.apk</code>.
-            </p>
-          </div>
-
-          <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 32 }}>
-            <a
-              href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lg-action-btn lg-btn-primary"
-              data-download-apk
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>Download Verified APK</span>
-            </a>
-            <Link href="/" className="lg-action-btn lg-btn-glass">
-              Back to Music Player
-            </Link>
-          </div>
-        </section>
-      </div>
-    </div>
+        {/* Action Buttons */}
+        <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+          <NeoBrutalistButton
+            href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            tone="yellow"
+            data-download-apk="true"
+          >
+            Download Verified APK
+          </NeoBrutalistButton>
+          <Link href="/" className="nb-btn nb-btn--white">
+            Back to Music Player
+          </Link>
+        </div>
+      </ContentContainer>
+    </main>
   );
 }

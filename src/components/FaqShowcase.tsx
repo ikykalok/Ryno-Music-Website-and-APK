@@ -2,6 +2,11 @@
 
 import { useState } from "react";
 import { ScrollReveal } from "./ScrollReveal";
+import {
+  PastelSection,
+  ContentContainer,
+  SectionHeading,
+} from "./neo/NeoPrimitives";
 
 interface FaqItem {
   id: string;
@@ -42,84 +47,57 @@ const FAQS: FaqItem[] = [
   },
 ];
 
-interface FaqShowcaseProps {
-  className?: string;
-}
-
-export function FaqShowcase({ className = "" }: FaqShowcaseProps) {
-  const [openId, setOpenId] = useState<string | null>(null);
+export function FaqShowcase({ className = "" }: { className?: string }) {
+  const [openId, setOpenId] = useState<string | null>("free");
 
   const toggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <section className={`lg-faq-section ${className}`} id="faq">
-      <ScrollReveal className="lg-faq-header">
-        <span className="lg-pill-badge">
-          <span className="lg-pill-dot" />
-          FREQUENTLY ASKED
-        </span>
-        <h2 className="lg-faq-title">Straight answers</h2>
-        <p className="lg-faq-desc">
-          Everything you need to know about Ryno Music, security, features, and how it works.
-        </p>
-      </ScrollReveal>
+    <PastelSection id="faq" tone="cream" className={className}>
+      <ContentContainer narrow>
+        <ScrollReveal>
+          <SectionHeading
+            badge="FREQUENTLY ASKED"
+            badgeTone="pink"
+            title="Straight answers"
+            subtitle="Everything you need to know about Ryno Music, security, features, and how it works."
+          />
+        </ScrollReveal>
 
-      <ScrollReveal className="lg-faq-list" delayMs={80}>
-        {FAQS.map((faq, idx) => {
-          const isOpen = openId === faq.id;
-          const num = String(idx + 1).padStart(2, "0");
-          return (
-            <div
-              key={faq.id}
-              className={`lg-faq-item ${isOpen ? "open" : ""}`}
-            >
-              <button
-                type="button"
-                className="lg-faq-trigger"
-                onClick={() => toggle(faq.id)}
-                aria-expanded={isOpen}
-                aria-controls={`faq-answer-${faq.id}`}
-              >
-                <span className="lg-faq-q-wrap">
-                  <span className="lg-faq-index" aria-hidden="true">{num}</span>
-                  <span className="lg-faq-question">{faq.question}</span>
-                </span>
-                <span className="lg-faq-icon" aria-hidden="true">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    style={{
-                      transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-                      transition: "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)",
-                    }}
+        <ScrollReveal delayMs={80}>
+          <div className="nb-faq-list">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openId === faq.id;
+              const num = String(idx + 1).padStart(2, "0");
+              return (
+                <div
+                  key={faq.id}
+                  className={`nb-faq-item ${isOpen ? "open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="nb-faq-trigger"
+                    onClick={() => toggle(faq.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${faq.id}`}
                   >
-                    <line x1="12" y1="5" x2="12" y2="19" />
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                  </svg>
-                </span>
-              </button>
-              <div
-                id={`faq-answer-${faq.id}`}
-                className={`lg-faq-collapse${isOpen ? " is-open" : ""}`}
-              >
-                <div className="lg-faq-collapse-inner">
-                  <div className="lg-faq-body">
-                    <p>{faq.answer}</p>
-                  </div>
+                    <span className="nb-faq-num">{num}</span>
+                    <span className="nb-faq-q">{faq.question}</span>
+                    <span className="nb-faq-plus" aria-hidden="true">+</span>
+                  </button>
+                  {isOpen && (
+                    <div id={`faq-panel-${faq.id}`} className="nb-faq-body">
+                      {faq.answer}
+                    </div>
+                  )}
                 </div>
-              </div>
-            </div>
-          );
-        })}
-      </ScrollReveal>
-    </section>
+              );
+            })}
+          </div>
+        </ScrollReveal>
+      </ContentContainer>
+    </PastelSection>
   );
 }
