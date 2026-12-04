@@ -1,17 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { ScrollReveal } from "./ScrollReveal";
-import {
-  PastelSection,
-  ContentContainer,
-  SectionHeading,
-} from "./neo/NeoPrimitives";
+import Link from "next/link";
+import { Plus, Minus, HelpCircle, ShieldCheck } from "lucide-react";
 
 interface FaqItem {
   id: string;
   question: string;
   answer: string;
+  hasVirusTotalLink?: boolean;
 }
 
 const FAQS: FaqItem[] = [
@@ -31,73 +28,134 @@ const FAQS: FaqItem[] = [
     id: "listen-together",
     question: "How does Listen Together work?",
     answer:
-      "Listen Together lets you host or join live listening rooms with friends using a unique room code. Everyone in the session hears the same song at the exact same millisecond, similar to Spotify Jam.",
+      "Listen Together lets you host or join live listening rooms with friends using a unique room code. Everyone in the session hears the same song at the exact same millisecond.",
   },
   {
     id: "safe",
     question: "Is Ryno Music safe to install on Android?",
     answer:
-      "Ryno Music is 100% safe, privacy-respecting, and open source. It contains no trackers or hidden malware, and every release can be scanned and verified via VirusTotal with a 100% clean detection score.",
+      "Ryno Music is 100% safe, privacy-respecting, and open source. It contains no trackers or hidden malware, and every release is scanned and verified via VirusTotal with a 0-threat clean detection score.",
+    hasVirusTotalLink: true,
   },
   {
-    id: "source",
-    question: "Where does the music come from?",
+    id: "updates",
+    question: "How do I get the latest APK updates?",
     answer:
-      "Ryno Music acts as a modern, lightweight third-party client for YouTube Music and public streaming APIs. Ryno Music does not host or store proprietary audio on its own servers.",
+      "Every Download App button on this website automatically syncs with our latest published GitHub Release. Whenever a new version ships, you can download it directly right here.",
   },
 ];
 
 export function FaqShowcase({ className = "" }: { className?: string }) {
   const [openId, setOpenId] = useState<string | null>("free");
 
-  const toggle = (id: string) => {
-    setOpenId((prev) => (prev === id ? null : id));
-  };
-
   return (
-    <PastelSection id="faq" tone="cream" className={className}>
-      <ContentContainer narrow>
-        <ScrollReveal>
-          <SectionHeading
-            badge="FREQUENTLY ASKED"
-            badgeTone="pink"
-            title="Straight answers"
-            subtitle="Everything you need to know about Ryno Music, security, features, and how it works."
-          />
-        </ScrollReveal>
+    <section
+      id="faq"
+      className={`np-section np-section--alt ${className}`}
+      aria-label="Frequently Asked Questions"
+    >
+      <div className="np-container np-container--narrow">
+        {/* Heading */}
+        <div style={{ marginBottom: "36px" }}>
+          <span className="np-pill np-pill--lavender" style={{ marginBottom: "14px" }}>
+            <HelpCircle size={14} strokeWidth={2.4} />
+            FAQ
+          </span>
+          <h2 className="np-title">Straight answers</h2>
+        </div>
 
-        <ScrollReveal delayMs={80}>
-          <div className="nb-faq-list">
-            {FAQS.map((faq, idx) => {
-              const isOpen = openId === faq.id;
-              const num = String(idx + 1).padStart(2, "0");
-              return (
-                <div
-                  key={faq.id}
-                  className={`nb-faq-item ${isOpen ? "open" : ""}`}
+        {/* Stacked Accordion Cards */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          {FAQS.map((item) => {
+            const isOpen = openId === item.id;
+            return (
+              <div
+                key={item.id}
+                className={`np-card ${isOpen ? "np-card--cream-yellow" : "np-card--white"}`}
+                style={{ overflow: "hidden" }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenId(isOpen ? null : item.id)}
+                  aria-expanded={isOpen}
+                  style={{
+                    width: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "16px",
+                    padding: "20px 24px",
+                    background: "transparent",
+                    border: "none",
+                    cursor: "pointer",
+                    textAlign: "left",
+                    color: "#111111",
+                  }}
                 >
-                  <button
-                    type="button"
-                    className="nb-faq-trigger"
-                    onClick={() => toggle(faq.id)}
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-panel-${faq.id}`}
+                  <span
+                    style={{
+                      fontSize: "1.06rem",
+                      fontWeight: 800,
+                      lineHeight: 1.35,
+                      letterSpacing: "-0.01em",
+                    }}
                   >
-                    <span className="nb-faq-num">{num}</span>
-                    <span className="nb-faq-q">{faq.question}</span>
-                    <span className="nb-faq-plus" aria-hidden="true">+</span>
-                  </button>
-                  {isOpen && (
-                    <div id={`faq-panel-${faq.id}`} className="nb-faq-body">
-                      {faq.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </ScrollReveal>
-      </ContentContainer>
-    </PastelSection>
+                    {item.question}
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: "34px",
+                      height: "34px",
+                      borderRadius: "9999px",
+                      border: "2px solid #111111",
+                      backgroundColor: isOpen ? "#FDE97E" : "#FFFFFF",
+                      boxShadow: "2px 2px 0px #111111",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                    }}
+                  >
+                    {isOpen ? (
+                      <Minus size={16} strokeWidth={2.6} />
+                    ) : (
+                      <Plus size={16} strokeWidth={2.6} />
+                    )}
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div
+                    style={{
+                      padding: "0 24px 22px 24px",
+                      fontSize: "0.96rem",
+                      fontWeight: 500,
+                      lineHeight: 1.65,
+                      color: "#27272A",
+                    }}
+                  >
+                    <p style={{ margin: 0 }}>{item.answer}</p>
+                    {item.hasVirusTotalLink && (
+                      <div style={{ marginTop: "14px" }}>
+                        <Link
+                          href="/virustotal"
+                          className="np-btn np-btn--mint"
+                          style={{ padding: "8px 16px", fontSize: "0.85rem" }}
+                        >
+                          <ShieldCheck size={15} strokeWidth={2.4} />
+                          View VirusTotal Scan Report
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }

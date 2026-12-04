@@ -2,6 +2,7 @@ import { PageLoader } from "@/components/PageLoader";
 import { RouteCurtain } from "@/components/RouteCurtain";
 import { ZainabLandingPage } from "@/components/ZainabLandingPage";
 import { StorySection } from "@/components/StorySection";
+import { AppIntroSection } from "@/components/AppIntroSection";
 import { ScreenshotShowcase } from "@/components/ScreenshotShowcase";
 import { FeaturesShowcase } from "@/components/FeaturesShowcase";
 import { FaqShowcase } from "@/components/FaqShowcase";
@@ -21,17 +22,18 @@ export default function Home() {
         <StorySection />
       </div>
 
-      {/* STAGE 2: COMPLETE ORIGINAL HOMEPAGE CONTENT STREAM */}
-      {/* Immediately follows DVD section in normal document flow with solid opaque background and layer isolation */}
+      {/* STAGE 2: SOFT PASTEL NEO-BRUTALISM HOMEPAGE STREAM */}
+      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .neo-pastel-scope */}
       <div
-        className="homepage-content-stream"
+        className="homepage-content-stream neo-pastel-scope"
         style={{
           position: "relative",
           zIndex: 20,
           width: "100%",
-          background: "var(--bg-base)",
         }}
       >
+        {/* 2.5. APP LOGO & INTRO BLOCK (Exact starting point below DVD section) */}
+        <AppIntroSection />
         {/* 3. SEE IT IN ACTION — Real Android Screenshots Showcase */}
         <ScreenshotShowcase />
         {/* 4. WHY RYNO — Eight Refined Feature Cards */}

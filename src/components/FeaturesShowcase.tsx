@@ -1,175 +1,168 @@
 "use client";
 
 import React from "react";
-import { ScrollReveal } from "./ScrollReveal";
 import {
-  PastelSection,
-  ContentContainer,
-  SectionHeading,
-  FeatureCard,
-  PastelTone,
-} from "./neo/NeoPrimitives";
+  Download,
+  Mic2,
+  Ban,
+  Users,
+  Headphones,
+  ListMusic,
+  Search,
+  Sparkles,
+} from "lucide-react";
 
 interface FeatureItem {
   id: string;
-  number: string;
   title: string;
   desc: string;
-  pill: string;
-  tone: PastelTone;
-  iconSvg: React.ReactNode;
+  toneClass: string;
+  icon: React.ReactNode;
 }
 
 const FEATURES: FeatureItem[] = [
   {
     id: "offline",
-    number: "01",
     title: "Offline Playback",
-    desc: "Save tracks and playlists to your phone for seamless listening anywhere.",
-    pill: "Full Offline Mode",
-    tone: "blue",
-    iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="7 10 12 15 17 10" />
-        <line x1="12" y1="15" x2="12" y2="3" />
-      </svg>
-    ),
+    desc: "Save tracks, albums, and playlists directly to your phone for seamless listening anywhere.",
+    toneClass: "np-card--mint",
+    icon: <Download size={22} strokeWidth={2.2} />,
   },
   {
     id: "lyrics",
-    number: "02",
     title: "Synced Lyrics",
-    desc: "Follow precision time-synced lyrics word-by-word and tap any line to jump.",
-    pill: "Word-by-Word",
-    tone: "lavender",
-    iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 18V5l12-2v13" />
-        <circle cx="6" cy="18" r="3" />
-        <circle cx="18" cy="16" r="3" />
-      </svg>
-    ),
+    desc: "Real-time gliding lyrics and fullscreen karaoke mode that stay locked to every beat.",
+    toneClass: "np-card--peach",
+    icon: <Mic2 size={22} strokeWidth={2.2} />,
   },
   {
-    id: "ads",
-    number: "03",
-    title: "Zero Ads, Forever",
-    desc: "Pure, uninterrupted music with zero audio, video, or banner commercials.",
-    pill: "100% Ad-Free",
-    tone: "yellow",
-    iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-      </svg>
-    ),
+    id: "ad-free",
+    title: "Zero Ads. Ever.",
+    desc: "No audio interruptions, no video pop-ups, and no paywalls — just pure uninterrupted music.",
+    toneClass: "np-card--sky",
+    icon: <Ban size={22} strokeWidth={2.2} />,
   },
   {
     id: "listen-together",
-    number: "04",
     title: "Listen Together",
-    desc: "Host or join live listening rooms with friends synced to the exact millisecond.",
-    pill: "Live Jam Rooms",
-    tone: "pink",
-    iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
+    desc: "Host or join live listening rooms with friends using a room code, synced to the millisecond.",
+    toneClass: "np-card--lavender",
+    icon: <Users size={22} strokeWidth={2.2} />,
   },
   {
     id: "background",
-    number: "05",
     title: "Background Play",
-    desc: "Keep your music playing smoothly with the screen off or while using other apps.",
-    pill: "Always Playing",
-    tone: "mint",
-    iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="5 3 19 12 5 21 5 3" />
-      </svg>
-    ),
+    desc: "Keep your music playing smoothly with the screen off or while multitasking in other apps.",
+    toneClass: "np-card--cream-yellow",
+    icon: <Headphones size={22} strokeWidth={2.2} />,
   },
   {
     id: "playlists",
-    number: "06",
     title: "Smart Playlists",
-    desc: "Organize your library, import playlists, and discover personalized mixes effortlessly.",
-    pill: "Custom Library",
-    tone: "peach",
-    iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="8" y1="6" x2="21" y2="6" />
-        <line x1="8" y1="12" x2="21" y2="12" />
-        <line x1="8" y1="18" x2="21" y2="18" />
-        <line x1="3" y1="6" x2="3.01" y2="6" />
-        <line x1="3" y1="12" x2="3.01" y2="12" />
-        <line x1="3" y1="18" x2="3.01" y2="18" />
-      </svg>
-    ),
+    desc: "Organize local and cloud tracks into custom collections with instant queue management.",
+    toneClass: "np-card--blush",
+    icon: <ListMusic size={22} strokeWidth={2.2} />,
   },
   {
-    id: "audio",
-    number: "07",
-    title: "High-Fidelity Audio",
-    desc: "Stream crisp, rich audio with built-in equalizer presets and bass controls.",
-    pill: "Lossless Feel",
-    tone: "lavender",
-    iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-      </svg>
-    ),
+    id: "search",
+    title: "Instant Search",
+    desc: "Find any song, artist, album, or top chart in milliseconds with smart suggestions.",
+    toneClass: "np-card--yellow",
+    icon: <Search size={22} strokeWidth={2.2} />,
   },
   {
     id: "open-source",
-    number: "08",
-    title: "Open & Transparent",
-    desc: "Built in the open with zero trackers, verified clean on VirusTotal, and free forever.",
-    pill: "Open Source",
-    tone: "mint",
-    iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <polyline points="9 12 11 14 15 10" />
-      </svg>
-    ),
+    title: "Open Source & Clean",
+    desc: "Transparent, privacy-respecting Android client with zero trackers and verified builds.",
+    toneClass: "np-card--white",
+    icon: <Sparkles size={22} strokeWidth={2.2} />,
   },
 ];
 
 export function FeaturesShowcase({ className = "" }: { className?: string }) {
   return (
-    <PastelSection id="features" tone="white" className={className}>
-      <ContentContainer>
-        <ScrollReveal>
-          <SectionHeading
-            badge="WHY RYNO"
-            badgeTone="lavender"
-            title="Everything you love about music, without the noise"
-            subtitle="Eight thoughtfully engineered features designed to give you total control over how you listen."
-          />
-        </ScrollReveal>
+    <section
+      id="features"
+      className={`np-section ${className}`}
+      aria-label="Core Features"
+    >
+      <div className="np-container">
+        {/* Header Row with BY CATEGORY pill */}
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            gap: "16px",
+            marginBottom: "36px",
+          }}
+        >
+          <div>
+            <h2 className="np-title" style={{ marginBottom: "10px" }}>
+              Everything you need.
+            </h2>
+            <p className="np-subtitle">
+              Eight focused features built for fast, reliable, ad-free listening on Android.
+            </p>
+          </div>
 
-        <div className="nb-features-grid">
-          {FEATURES.map((f, idx) => (
-            <ScrollReveal key={f.id} delayMs={idx * 40}>
-              <FeatureCard
-                number={f.number}
-                title={f.title}
-                description={f.desc}
-                pill={f.pill}
-                icon={f.iconSvg}
-                tone={f.tone}
-              />
-            </ScrollReveal>
+          <span className="np-pill np-pill--white">
+            BY CATEGORY
+          </span>
+        </div>
+
+        {/* 8 Pastel Feature Cards Grid */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: "20px",
+          }}
+        >
+          {FEATURES.map((feat) => (
+            <div
+              key={feat.id}
+              className={`np-card np-card--interactive ${feat.toneClass}`}
+              style={{
+                padding: "24px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+              }}
+            >
+              <div className="np-icon-box" aria-hidden="true">
+                {feat.icon}
+              </div>
+
+              <div>
+                <h3
+                  style={{
+                    fontSize: "1.18rem",
+                    fontWeight: 800,
+                    color: "#111111",
+                    margin: "0 0 8px 0",
+                    letterSpacing: "-0.02em",
+                  }}
+                >
+                  {feat.title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: "0.94rem",
+                    fontWeight: 500,
+                    lineHeight: 1.55,
+                    color: "#27272A",
+                    margin: 0,
+                  }}
+                >
+                  {feat.desc}
+                </p>
+              </div>
+            </div>
           ))}
         </div>
-      </ContentContainer>
-    </PastelSection>
+      </div>
+    </section>
   );
 }
