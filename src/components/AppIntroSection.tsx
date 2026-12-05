@@ -25,7 +25,6 @@ export function AppIntroSection() {
           style={{
             padding: "clamp(28px, 4.5vw, 52px)",
             borderRadius: "28px",
-            boxShadow: "6px 6px 0px #111111",
             backgroundImage: "radial-gradient(rgba(17, 17, 17, 0.08) 1.25px, transparent 1.25px)",
             backgroundSize: "18px 18px",
           }}
@@ -39,8 +38,7 @@ export function AppIntroSection() {
                     width: "72px",
                     height: "72px",
                     borderRadius: "20px",
-                    border: "2.5px solid #111111",
-                    boxShadow: "4px 5px 0px #111111",
+                    border: "1.5px solid #111111",
                     overflow: "hidden",
                     backgroundColor: "#FFFFFF",
                     flexShrink: 0,

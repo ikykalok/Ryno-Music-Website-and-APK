@@ -122,7 +122,6 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
               onClick={() => handleStep("prev")}
               aria-label="Previous screenshot"
               className="np-btn np-btn--white np-btn-icon"
-              style={{ boxShadow: "3px 3px 0px #111111" }}
             >
               <ChevronLeft size={20} strokeWidth={2.5} />
             </button>
@@ -131,7 +130,6 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
               onClick={() => handleStep("next")}
               aria-label="Next screenshot"
               className="np-btn np-btn-icon"
-              style={{ boxShadow: "3px 3px 0px #111111" }}
             >
               <ChevronRight size={20} strokeWidth={2.5} />
             </button>

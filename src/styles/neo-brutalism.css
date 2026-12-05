@@ -22,13 +22,13 @@
   --np-body: #27272A;
   --np-muted: #3F3F46;
 
-  --np-border: 2px solid #111111;
-  --np-border-major: 2.5px solid #111111;
-  --np-shadow-btn: 2px 3px 0px #111111;
-  --np-shadow-card: 3px 4px 0px #111111;
-  --np-shadow-major: 4px 5px 0px #111111;
-  --np-shadow-hover: 5px 6px 0px #111111;
-  --np-shadow-active: 1px 2px 0px #111111;
+  --np-border: 1.5px solid #111111;
+  --np-border-major: 1.5px solid #111111;
+  --np-shadow-btn: none;
+  --np-shadow-card: none;
+  --np-shadow-major: none;
+  --np-shadow-hover: none;
+  --np-shadow-active: none;
 
   background-color: var(--np-cream);
   color: var(--np-ink);
@@ -259,10 +259,10 @@
   background-color: #111111;
   padding: 6px;
   border-radius: 30px;
-  border: 2px solid #111111;
-  box-shadow: 6px 8px 0px rgba(17, 17, 17, 0.85);
+  border: 1.5px solid #111111;
+  box-shadow: none;
   transform: rotate(-4deg) scale(1);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1;
   cursor: pointer;
 }
@@ -270,7 +270,7 @@
 .neo-pastel-scope .np-phone-slim:hover,
 .neo-pastel-scope .np-phone-slim.is-hovered {
   transform: rotate(0deg) scale(1.08);
-  box-shadow: 10px 12px 0px rgba(17, 17, 17, 0.92);
+  box-shadow: none;
   z-index: 30;
 }
 
@@ -324,16 +324,16 @@
 }
 
 .neo-pastel-scope .np-bento-mini {
-  border: 2px solid #111111;
+  border: 1.5px solid #111111;
   border-radius: 18px;
-  box-shadow: 3px 4px 0px #111111;
+  box-shadow: none;
   padding: 16px;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .neo-pastel-scope .np-bento-mini:hover {
-  transform: translate(-1px, -2px) rotate(0deg) !important;
-  box-shadow: 4px 5px 0px #111111;
+  transform: translateY(-2px) rotate(0deg) !important;
+  box-shadow: none;
 }
 
 .neo-pastel-scope .np-features-grid {

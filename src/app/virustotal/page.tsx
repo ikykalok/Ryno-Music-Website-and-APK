@@ -234,7 +234,7 @@ export default function VirusTotalPage() {
                 <div
                   key={item.step}
                   className={`np-card ${item.tone}`}
-                  style={{ padding: "18px", boxShadow: "2px 3px 0px #111111" }}
+                  style={{ padding: "18px" }}
                 >
                   <span className="np-pill np-pill--white" style={{ padding: "3px 10px", fontSize: "0.72rem", marginBottom: "10px" }}>
                     Step {item.step}

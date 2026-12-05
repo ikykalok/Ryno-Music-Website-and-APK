@@ -9,7 +9,7 @@ export function GlobalFooter() {
       role="contentinfo"
       style={{
         backgroundColor: "#FAF8F2",
-        borderTop: "2px solid #111111",
+        borderTop: "1.5px solid #111111",
         padding: "28px 24px",
         width: "100%",
       }}
