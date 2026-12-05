@@ -110,7 +110,7 @@ export function AppIntroSection() {
               <div className="np-bento-2x2">
                 <div
                   className="np-bento-mini"
-                  style={{ backgroundColor: "#DCF7E5", transform: "rotate(-1deg)" }}
+                  style={{ backgroundColor: "#EFFBF3", transform: "rotate(-1deg)" }}
                 >
                   <div className="np-icon-box" style={{ width: "36px", height: "36px", marginBottom: "10px" }}>
                     <Ban size={18} strokeWidth={2.3} />
@@ -125,7 +125,7 @@ export function AppIntroSection() {
 
                 <div
                   className="np-bento-mini"
-                  style={{ backgroundColor: "#EAE0FF", transform: "rotate(1deg)" }}
+                  style={{ backgroundColor: "#F5F1FF", transform: "rotate(1deg)" }}
                 >
                   <div className="np-icon-box" style={{ width: "36px", height: "36px", marginBottom: "10px" }}>
                     <Headphones size={18} strokeWidth={2.3} />
@@ -140,7 +140,7 @@ export function AppIntroSection() {
 
                 <div
                   className="np-bento-mini"
-                  style={{ backgroundColor: "#FFE0EC", transform: "rotate(1deg)" }}
+                  style={{ backgroundColor: "#FFF0F6", transform: "rotate(1deg)" }}
                 >
                   <div className="np-icon-box" style={{ width: "36px", height: "36px", marginBottom: "10px" }}>
                     <Mic2 size={18} strokeWidth={2.3} />

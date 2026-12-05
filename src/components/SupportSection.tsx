@@ -97,7 +97,7 @@ export function SupportSection({ className = "" }: { className?: string }) {
                 rel="noopener noreferrer"
                 className="np-btn"
                 style={{
-                  backgroundColor: "#FFE0EC",
+                  backgroundColor: "#FFF0F6",
                   padding: "11px 20px",
                   fontSize: "0.92rem",
                 }}
@@ -152,7 +152,7 @@ export function SupportSection({ className = "" }: { className?: string }) {
                 rel="noopener noreferrer"
                 className="np-btn"
                 style={{
-                  backgroundColor: "#FFDD00",
+                  backgroundColor: "#FDF3C0",
                   padding: "12px 20px",
                   fontSize: "0.92rem",
                 }}

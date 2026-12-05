@@ -5,19 +5,19 @@
    ════════════════════════════════════════════════════════════════════════ */
 
 .neo-pastel-scope {
-  --np-cream: #FAF8F2;
-  --np-cream-alt: #FCFBF7;
+  --np-cream: #FAF9F6;
+  --np-cream-alt: #FAF9F6;
   --np-white: #FFFFFF;
-  --np-yellow: #FDE97E;
-  --np-yellow-bright: #FFE14D;
-  --np-mint: #DCF7E5;
-  --np-peach: #FFE4D6;
-  --np-sky: #D9ECFF;
-  --np-lavender: #EAE0FF;
-  --np-cream-yellow: #FFF4C4;
-  --np-blush: #FFE0EC;
-  --np-accent-sky: #67C5E8;
-  --np-accent-coral: #FF6B6B;
+  --np-yellow: #FEF9E2;
+  --np-yellow-bright: #FDF3C0;
+  --np-mint: #EFFBF3;
+  --np-peach: #FFF4ED;
+  --np-sky: #EFF6FF;
+  --np-lavender: #F5F1FF;
+  --np-cream-yellow: #FEF9E2;
+  --np-blush: #FFF0F6;
+  --np-accent-sky: #EFF6FF;
+  --np-accent-coral: #FFF0F6;
   --np-ink: #111111;
   --np-body: #27272A;
   --np-muted: #3F3F46;
@@ -236,12 +236,12 @@
 
 .neo-pastel-scope .np-marquee-fade-left {
   left: 0;
-  background: linear-gradient(to right, #FAF8F2 0%, rgba(250, 248, 242, 0) 100%);
+  background: linear-gradient(to right, #FAF9F6 0%, rgba(250, 249, 246, 0) 100%);
 }
 
 .neo-pastel-scope .np-marquee-fade-right {
   right: 0;
-  background: linear-gradient(to left, #FAF8F2 0%, rgba(250, 248, 242, 0) 100%);
+  background: linear-gradient(to left, #FAF9F6 0%, rgba(250, 249, 246, 0) 100%);
 }
 
 .neo-pastel-scope .np-marquee-track {

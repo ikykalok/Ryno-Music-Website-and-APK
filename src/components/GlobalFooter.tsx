@@ -8,7 +8,7 @@ export function GlobalFooter() {
       className="neo-pastel-scope"
       role="contentinfo"
       style={{
-        backgroundColor: "#FAF8F2",
+        backgroundColor: "#FAF9F6",
         borderTop: "1.5px solid #111111",
         padding: "28px 24px",
         width: "100%",

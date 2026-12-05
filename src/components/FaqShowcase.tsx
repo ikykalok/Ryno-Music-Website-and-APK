@@ -110,7 +110,7 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                       height: "34px",
                       borderRadius: "9999px",
                       border: "1.5px solid #111111",
-                      backgroundColor: isOpen ? "#FDE97E" : "#FFFFFF",
+                      backgroundColor: isOpen ? "#FDF3C0" : "#FFFFFF",
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
