@@ -8,8 +8,9 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { SiteNav } from "@/components/SiteNav";
 import { mdxComponents } from "@/components/blog/MdxComponents";
 import { FaqAccordion } from "@/components/blog/FaqAccordion";
+import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
 import {
-  getAllPostSlugs,
+  getFeaturedOrTopSlugs,
   getPostBySlug,
   getRelatedPosts,
 } from "@/lib/blog";
@@ -25,8 +26,11 @@ import {
 
 const SITE_URL = "https://rynomusic.vercel.app";
 
+export const dynamicParams = true;
+export const revalidate = 86400; // 24-hour ISR cache for 15,000+ posts
+
 export async function generateStaticParams() {
-  const slugs = getAllPostSlugs();
+  const slugs = getFeaturedOrTopSlugs(60);
   return slugs.map((slug) => ({ slug }));
 }
 
@@ -77,7 +81,7 @@ export default async function BlogPostPage({
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
-  const related = getRelatedPosts(post, 4);
+  const related = getRelatedPosts(post, 6);
   const canonical = `${SITE_URL}/blog/${post.slug}`;
 
   const articleJsonLd = {
@@ -132,6 +136,7 @@ export default async function BlogPostPage({
   return (
     <>
       <SiteNav />
+      <ReadingProgressBar />
       <main
         className="neo-pastel-scope"
         style={{
@@ -324,7 +329,7 @@ export default async function BlogPostPage({
             </aside>
           </div>
 
-          {/* Related Posts */}
+          {/* Related Posts (6 articles) */}
           {related.length > 0 && (
             <section style={{ marginTop: "48px" }} aria-label="Related Articles">
               <h2 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "18px", color: "#111111" }}>
