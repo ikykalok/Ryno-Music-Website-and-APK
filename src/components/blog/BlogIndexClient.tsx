@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Search, Clock, Calendar, ArrowRight, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import type { BlogPostMeta } from "@/lib/blog";
 
-const POSTS_PER_PAGE = 18;
+const POSTS_PER_PAGE = 12;
 
 const CATEGORY_TONES: Record<string, string> = {
   "Offline & Ad-Free": "np-card--mint",

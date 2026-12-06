@@ -159,6 +159,8 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
                   alt={shot.name}
                   fill
                   sizes="228px"
+                  loading="lazy"
+                  decoding="async"
                   style={{ objectFit: "cover" }}
                 />
               </div>

@@ -36,7 +36,7 @@ export function GlobalFooter() {
         </p>
 
         <nav
-          aria-label="Legal Links"
+          aria-label="Footer Navigation"
           style={{
             display: "flex",
             flexWrap: "wrap",
@@ -45,7 +45,16 @@ export function GlobalFooter() {
           }}
         >
           <Link
+            href="/blog"
+            prefetch={true}
+            className="np-btn"
+            style={{ padding: "8px 16px", fontSize: "0.86rem" }}
+          >
+            Blog
+          </Link>
+          <Link
             href="/privacy"
+            prefetch={true}
             className="np-btn np-btn--white"
             style={{ padding: "8px 16px", fontSize: "0.86rem" }}
           >
@@ -53,6 +62,7 @@ export function GlobalFooter() {
           </Link>
           <Link
             href="/terms"
+            prefetch={true}
             className="np-btn np-btn--white"
             style={{ padding: "8px 16px", fontSize: "0.86rem" }}
           >

@@ -37,9 +37,9 @@ const NAV_HTML = `
       </div>
       <span class="avail-dot" aria-hidden="true"></span>
       <div class="nav-links" id="nav-links-group">
-        <a href="#top" class="nav-link">Home</a>
-        <a href="#features" class="nav-link">Explore</a>
-        <a href="#about" class="nav-link">About</a>
+        <a href="/#top" class="nav-link" data-home-hash="top">Home</a>
+        <a href="/#features" class="nav-link" data-home-hash="features">Explore</a>
+        <a href="/#about" class="nav-link" data-home-hash="about">About</a>
         <a href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest" class="nav-cta" target="_blank" rel="noopener" data-download-apk>
           <svg class="nav-cta-ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -74,9 +74,9 @@ const MENU_HTML = `
     <button class="menu-close" id="menu-close" aria-label="Close menu"></button>
     <nav>
       <ul class="menu-links">
-        <li><a href="#top" class="menu-link"><span class="num">01</span><span class="word">Home</span></a></li>
-        <li><a href="#features" class="menu-link"><span class="num">02</span><span class="word">Explore</span></a></li>
-        <li><a href="#about" class="menu-link"><span class="num">03</span><span class="word">About</span></a></li>
+        <li><a href="/#top" class="menu-link" data-home-hash="top"><span class="num">01</span><span class="word">Home</span></a></li>
+        <li><a href="/#features" class="menu-link" data-home-hash="features"><span class="num">02</span><span class="word">Explore</span></a></li>
+        <li><a href="/#about" class="menu-link" data-home-hash="about"><span class="num">03</span><span class="word">About</span></a></li>
         <li><a href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest" class="menu-link" target="_blank" rel="noopener" data-download-apk><span class="num">04</span><span class="word">Download App</span></a></li>
       </ul>
     </nav>
