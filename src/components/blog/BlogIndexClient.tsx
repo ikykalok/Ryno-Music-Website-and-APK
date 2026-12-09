@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, Clock, Calendar, ArrowRight, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import type { BlogPostMeta } from "@/lib/blog";
@@ -28,6 +28,12 @@ export function BlogIndexClient({
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const qParam = params.get("q");
+    if (qParam) setQuery(qParam);
+  }, []);
 
   const featuredPosts = useMemo(
     () => posts.filter((p) => p.featured).slice(0, 3),

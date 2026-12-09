@@ -3,10 +3,33 @@ import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 import { Shield, HardDrive, Download, ArrowLeft, FileText } from "lucide-react";
 
+import { SITE_NAME, SITE_URL } from "@/lib/site-config";
+
+const PRIVACY_URL = `${SITE_URL}/privacy`;
+
 export const metadata: Metadata = {
-  title: "Privacy Policy — Ryno Music",
+  title: "Privacy Policy — Zero-Tracker Music App | Ryno Music",
   description:
-    "How Ryno Music protects your privacy: zero tracking, local-first storage, and transparent open-source audio streaming.",
+    "Read Ryno Music's privacy policy: zero analytics SDKs, zero ad trackers, local-first playlist storage, and direct open-source Android APK distribution.",
+  alternates: {
+    canonical: PRIVACY_URL,
+  },
+  openGraph: {
+    type: "website",
+    url: PRIVACY_URL,
+    title: "Privacy Policy — Zero-Tracker Music App | Ryno Music",
+    description:
+      "Read Ryno Music's privacy policy: zero analytics SDKs, zero ad trackers, local-first playlist storage, and direct open-source Android APK distribution.",
+    siteName: SITE_NAME,
+    images: [{ url: "/assets/app-icon.png", width: 512, height: 512, alt: "Ryno Music Privacy Policy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy — Zero-Tracker Music App | Ryno Music",
+    description:
+      "Read Ryno Music's privacy policy: zero analytics SDKs, zero ad trackers, local-first playlist storage, and direct open-source Android APK distribution.",
+    images: ["/assets/app-icon.png"],
+  },
 };
 
 const QUICK_GLANCE = [
@@ -59,8 +82,36 @@ const POLICY_SECTIONS = [
 ];
 
 export default function PrivacyPolicyPage() {
+  const privacyJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${PRIVACY_URL}/#webpage`,
+        url: PRIVACY_URL,
+        name: "Privacy Policy — Zero-Tracker Music App | Ryno Music",
+        description:
+          "Ryno Music privacy policy detailing zero tracking, local-first storage, and direct open-source streaming.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        dateModified: "2026-12-08",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${PRIVACY_URL}/#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Privacy Policy", item: PRIVACY_URL },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(privacyJsonLd) }}
+      />
       <SiteNav />
       <main
         className="neo-pastel-scope"
@@ -73,11 +124,16 @@ export default function PrivacyPolicyPage() {
         }}
       >
         <div className="np-container np-container--narrow">
-          <div style={{ marginBottom: "24px" }}>
+          <div style={{ marginBottom: "24px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
             <Link href="/" className="np-btn np-btn--white" style={{ padding: "8px 16px", fontSize: "0.86rem" }}>
               <ArrowLeft size={16} strokeWidth={2.4} />
               Back to Home
             </Link>
+            <nav aria-label="Breadcrumb" style={{ fontSize: "0.84rem", fontWeight: 700, color: "#3F3F46" }}>
+              <Link href="/" style={{ color: "#111111", textDecoration: "none" }}>Home</Link>
+              <span style={{ margin: "0 8px" }}>/</span>
+              <span>Privacy Policy</span>
+            </nav>
           </div>
 
           {/* Pastel Hero Banner */}
@@ -89,7 +145,7 @@ export default function PrivacyPolicyPage() {
               <div className="np-icon-box" aria-hidden="true">
                 <FileText size={22} strokeWidth={2.2} />
               </div>
-              <span className="np-pill np-pill--white">Last Updated: 2026</span>
+              <span className="np-pill np-pill--white">Last Updated: December 8, 2026</span>
             </div>
             <h1 className="np-title" style={{ marginBottom: "12px" }}>
               Privacy Policy

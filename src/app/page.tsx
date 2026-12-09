@@ -7,10 +7,97 @@ import { ScreenshotShowcase } from "@/components/ScreenshotShowcase";
 import { FeaturesShowcase } from "@/components/FeaturesShowcase";
 import { FaqShowcase } from "@/components/FaqShowcase";
 import { SupportSection } from "@/components/SupportSection";
+import { HOMEPAGE_FAQS } from "@/data/faqs";
+import {
+  AUTHOR_PERSON,
+  LATEST_VERSION,
+  RELEASES_LATEST_URL,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site-config";
 
 export default function Home() {
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        description:
+          "Official website and verified APK portal for Ryno Music, a free, open-source, ad-free Android music player.",
+        publisher: { "@id": `${SITE_URL}/#person` },
+        inLanguage: "en",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${SITE_URL}/blog?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      AUTHOR_PERSON,
+      {
+        "@type": ["SoftwareApplication", "MobileApplication"],
+        "@id": `${SITE_URL}/#app`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        operatingSystem: "Android 6.0+",
+        applicationCategory: "MusicApplication",
+        softwareVersion: LATEST_VERSION,
+        downloadUrl: RELEASES_LATEST_URL,
+        isAccessibleForFree: true,
+        image: `${SITE_URL}/assets/app-icon.png`,
+        screenshot: [
+          `${SITE_URL}/screenshots/app/home-feed-discover.png`,
+          `${SITE_URL}/screenshots/app/now-playing-player.png`,
+          `${SITE_URL}/screenshots/app/synced-lyrics-view.png`,
+          `${SITE_URL}/screenshots/app/fullscreen-lyrics.png`,
+        ],
+        description:
+          "An open-source, ad-free Android music player with offline downloads, real-time synced lyrics, Listen Together rooms, background playback, and smart playlists.",
+        featureList: [
+          "Offline Playback for tracks, albums, and playlists",
+          "Real-time Synced Lyrics and Fullscreen Karaoke Mode",
+          "Zero audio or video ads, zero trackers, zero paywalls",
+          "Listen Together millisecond-synced live listening rooms",
+          "Background Play with screen off or while multitasking",
+          "Smart Playlists and instant queue management",
+          "Instant Search across songs, artists, albums, and top charts",
+          "Open-source Android APK verified 0/60+ clean on VirusTotal",
+        ],
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+        },
+        author: { "@id": `${SITE_URL}/#person` },
+        creator: { "@id": `${SITE_URL}/#person` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: HOMEPAGE_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       <div id="top" style={{ position: "absolute", top: 0, left: 0, height: 1, width: 1, pointerEvents: "none" }} aria-hidden="true" />
       <PageLoader />
       <RouteCurtain />

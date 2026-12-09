@@ -4,46 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Plus, Minus, HelpCircle, ShieldCheck } from "lucide-react";
 
-interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-  hasVirusTotalLink?: boolean;
-}
-
-const FAQS: FaqItem[] = [
-  {
-    id: "free",
-    question: "Is Ryno Music really 100% free with no ads?",
-    answer:
-      "Yes, completely. Ryno Music has zero subscription tiers, zero audio or video advertisements, and zero paywalls. It is an independent open-source project built for pure, uninterrupted listening.",
-  },
-  {
-    id: "offline",
-    question: "Can I download songs for offline playback?",
-    answer:
-      "Yes! You can download your favorite tracks, full albums, and custom playlists directly to your phone for offline playback. Your music travels with you wherever you go, without needing a mobile data connection.",
-  },
-  {
-    id: "listen-together",
-    question: "How does Listen Together work?",
-    answer:
-      "Listen Together lets you host or join live listening rooms with friends using a unique room code. Everyone in the session hears the same song at the exact same millisecond.",
-  },
-  {
-    id: "safe",
-    question: "Is Ryno Music safe to install on Android?",
-    answer:
-      "Ryno Music is 100% safe, privacy-respecting, and open source. It contains no trackers or hidden malware, and every release is scanned and verified via VirusTotal with a 0-threat clean detection score.",
-    hasVirusTotalLink: true,
-  },
-  {
-    id: "updates",
-    question: "How do I get the latest APK updates?",
-    answer:
-      "Every Download App button on this website automatically syncs with our latest published GitHub Release. Whenever a new version ships, you can download it directly right here.",
-  },
-];
+import { HOMEPAGE_FAQS } from "@/data/faqs";
 
 export function FaqShowcase({ className = "" }: { className?: string }) {
   const [openId, setOpenId] = useState<string | null>("free");
@@ -66,7 +27,7 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
 
         {/* Stacked Accordion Cards */}
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          {FAQS.map((item) => {
+          {HOMEPAGE_FAQS.map((item) => {
             const isOpen = openId === item.id;
             return (
               <div

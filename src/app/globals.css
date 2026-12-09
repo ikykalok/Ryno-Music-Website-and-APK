@@ -2,6 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+:root {
+  --font-ui-sans: "Manrope", "PPNeueMontreal", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 @layer base {
   body {
     background-color: var(--bg, #fff9f1);

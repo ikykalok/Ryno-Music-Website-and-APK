@@ -1,13 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
 import Script from "next/script";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-  variable: "--font-ui-sans",
-});
 import "./globals.css";
 import "@/styles/site.css";
 import "@/styles/sections.css";
@@ -18,6 +10,7 @@ import { TrailerLightbox } from "@/components/TrailerLightbox";
 import { RuntimeLoader } from "@/components/RuntimeLoader";
 import { CustomScrollbar } from "@/components/CustomScrollbar";
 import { GlobalFooter } from "@/components/GlobalFooter";
+import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 
 export const viewport: Viewport = {
   themeColor: "#fff9f1",
@@ -26,10 +19,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tera-music-website.vercel.app"),
-  title: "Ryno Music — Your World of Sound",
+  metadataBase: new URL(SITE_URL),
+  title: "Ryno Music — Free Ad-Free Offline Android Music App",
   description:
-    "An open-source third-party YouTube Music client with offline playback, synchronized lyrics, zero ads, and real-time audio experiences.",
+    "Stream music ad-free on Android with Ryno Music. Download tracks for offline playback, follow synced lyrics, and join Listen Together rooms. Free & open source.",
+  alternates: {
+    canonical: SITE_URL,
+  },
   icons: {
     icon: [
       { url: "/assets/app-icon.png", sizes: "any", type: "image/png" },
@@ -39,17 +35,26 @@ export const metadata: Metadata = {
     apple: "/assets/app-icon.png",
   },
   openGraph: {
-    title: "Ryno Music — Your World of Sound",
+    type: "website",
+    url: SITE_URL,
+    title: "Ryno Music — Free Ad-Free Offline Android Music App",
     description:
-      "An open-source third-party YouTube Music client with offline playback, synchronized lyrics, zero ads, and real-time audio experiences.",
-    siteName: "Ryno Music",
-    images: [{ url: "/assets/app-icon.png", width: 512, height: 512, alt: "Ryno Music" }],
+      "Stream music ad-free on Android with Ryno Music. Download tracks for offline playback, follow synced lyrics, and join Listen Together rooms. Free & open source.",
+    siteName: SITE_NAME,
+    images: [
+      {
+        url: "/assets/app-icon.png",
+        width: 512,
+        height: 512,
+        alt: "Ryno Music — Free Ad-Free Android Music App",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: "Ryno Music — Your World of Sound",
+    card: "summary_large_image",
+    title: "Ryno Music — Free Ad-Free Offline Android Music App",
     description:
-      "An open-source third-party YouTube Music client with offline playback, synchronized lyrics, zero ads, and real-time audio experiences.",
+      "Stream music ad-free on Android with Ryno Music. Download tracks for offline playback, follow synced lyrics, and join Listen Together rooms. Free & open source.",
     images: ["/assets/app-icon.png"],
   },
   verification: {
@@ -63,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`w-mod-js ${manrope.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className="w-mod-js" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
         <link rel="icon" type="image/png" sizes="48x48" href="/assets/app-icon.png" />
@@ -71,7 +76,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=DM+Serif+Display&family=Figtree:wght@300;400;500&family=Inter:wght@300;400&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@500;800&family=Lato:wght@300;400;700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Darker+Grotesque:wght@700&family=Bitter:ital,wght@1,400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=DM+Serif+Display&family=Figtree:wght@300;400;500&family=Inter:wght@300;400&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@500;800&family=Lato:wght@300;400;700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Darker+Grotesque:wght@700&family=Bitter:ital,wght@1,400&display=swap"
           rel="stylesheet"
         />
         <link

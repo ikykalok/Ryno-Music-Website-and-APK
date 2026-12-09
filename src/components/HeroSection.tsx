@@ -91,7 +91,7 @@ export function HeroSection() {
 
     </div><!-- /hero-content -->
   </section>
-  <audio id="audio" preload="metadata"></audio>`
+  <audio id="audio" preload="none"></audio>`
       }}
     />
   );

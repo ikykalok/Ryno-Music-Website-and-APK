@@ -23,7 +23,7 @@ import {
   List,
 } from "lucide-react";
 
-const SITE_URL = "https://rynomusic.vercel.app";
+import { AUTHOR_PERSON, RELEASES_LATEST_URL, SITE_NAME, SITE_URL } from "@/lib/site-config";
 
 export async function generateStaticParams() {
   const slugs = getAllPostSlugs();
@@ -58,12 +58,21 @@ export async function generateMetadata({
       modifiedTime: post.updatedAt,
       authors: [post.author],
       tags: post.tags,
-      siteName: "Ryno Music",
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: "/assets/app-icon.png",
+          width: 512,
+          height: 512,
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
+      images: ["/assets/app-icon.png"],
     },
   };
 }
@@ -80,54 +89,66 @@ export default async function BlogPostPage({
   const related = getRelatedPosts(post, 4);
   const canonical = `${SITE_URL}/blog/${post.slug}`;
 
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    dateModified: post.updatedAt,
-    author: {
-      "@type": "Person",
-      name: post.author,
+  const postGraph: Record<string, unknown>[] = [
+    {
+      "@type": "BlogPosting",
+      "@id": `${canonical}/#article`,
+      headline: post.title,
+      description: post.description,
+      image: `${SITE_URL}/assets/app-icon.png`,
+      datePublished: post.date,
+      dateModified: post.updatedAt,
+      author: {
+        ...AUTHOR_PERSON,
+        name: post.author,
+      },
+      publisher: {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/assets/app-icon.png`,
+        },
+      },
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": canonical,
+      },
+      keywords: post.keywords.join(", "),
     },
-    publisher: {
-      "@type": "Organization",
-      name: "Ryno Music",
-      url: SITE_URL,
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical}/#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+        { "@type": "ListItem", position: 3, name: post.title, item: canonical },
+      ],
     },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": canonical,
-    },
-    keywords: post.keywords.join(", "),
-  };
+  ];
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-      { "@type": "ListItem", position: 3, name: post.title, item: canonical },
-    ],
-  };
+  if (post.faqs.length > 0) {
+    postGraph.push({
+      "@type": "FAQPage",
+      "@id": `${canonical}/#faq`,
+      mainEntity: post.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.answer,
+        },
+      })),
+    });
+  }
 
-  const faqJsonLd =
-    post.faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: post.faqs.map((f) => ({
-            "@type": "Question",
-            name: f.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: f.answer,
-            },
-          })),
-        }
-      : null;
+  const blogPostJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": postGraph,
+  };
 
   return (
     <>
@@ -144,18 +165,8 @@ export default async function BlogPostPage({
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostJsonLd) }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-        />
-        {faqJsonLd && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-          />
-        )}
 
         <div className="np-container">
           {/* Breadcrumb */}
@@ -222,6 +233,11 @@ export default async function BlogPostPage({
                 <Calendar size={15} strokeWidth={2.4} />
                 Published {post.date}
               </span>
+              {post.updatedAt && post.updatedAt !== post.date && (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#3F3F46" }}>
+                  Updated {post.updatedAt}
+                </span>
+              )}
             </div>
           </header>
 
@@ -271,7 +287,7 @@ export default async function BlogPostPage({
                   </p>
                 </div>
                 <a
-                  href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest"
+                  href={RELEASES_LATEST_URL}
                   data-download-apk
                   className="np-btn"
                   style={{ padding: "11px 22px", fontSize: "0.92rem" }}

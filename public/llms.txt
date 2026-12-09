@@ -1,0 +1,47 @@
+# Ryno Music
+
+> Ryno Music is a free, open-source, ad-free third-party YouTube Music client for Android 6.0+ built by independent developer Alok. It provides offline audio playback, real-time synced lyrics, millisecond-synced Listen Together rooms, background playback, and VirusTotal-verified APK releases.
+
+## Key Facts
+
+- **Official Website:** https://music.itsalok.in
+- **Developer:** Alok (independent student developer; GitHub: https://github.com/ikykalok)
+- **Platform:** Android 6.0+ (API 23+)
+- **License & Cost:** Free, open-source, zero ads, zero tracking SDKs, zero paywalls
+- **Official APK Source:** https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest
+- **Security Verification:** Every official APK release is scanned on VirusTotal with a 0/60+ clean detection score (https://music.itsalok.in/virustotal)
+
+## Core Capabilities
+
+- **Zero Ads & Trackers:** No pre-roll audio ads, video pop-ups, analytics SDKs, or behavioral profiling.
+- **Offline Playback:** Download individual tracks, albums, and playlists locally for playback without Wi-Fi or mobile data.
+- **Synced Lyrics & Karaoke Mode:** Time-synced scrolling lyrics with fullscreen karaoke display.
+- **Listen Together:** Host or join live listening rooms with friends via a room code, synchronized to the millisecond.
+- **Background Play:** Continuous audio playback with the screen turned off or while using other Android apps.
+- **Smart Playlists & Queue:** Organize local and streamed tracks into custom playlists with instant queue management.
+- **Instant Search:** Fast discovery across songs, artists, albums, and top charts.
+
+## Core Pages
+
+- [Home & APK Download](https://music.itsalok.in/): Overview, interactive audio preview, app screenshots, features, FAQs, and direct APK download.
+- [VirusTotal Security Verification](https://music.itsalok.in/virustotal): 0/60+ antivirus scan status, SHA-256 verification instructions, and safe Android installation steps.
+- [Android Audio & Offline Music Blog](https://music.itsalok.in/blog): 10 technical and user guides covering Ryno Music setup, offline audio, lyrics, battery optimization, and APK safety.
+- [Privacy Policy](https://music.itsalok.in/privacy): Local-first storage architecture and zero-tracking commitment.
+- [Terms & Conditions](https://music.itsalok.in/terms): Personal non-commercial usage guidelines and third-party client notice.
+
+## Documentation & Guides
+
+- [Complete Android Setup Guide](https://music.itsalok.in/blog/complete-ryno-music-android-setup-guide): Installation, offline downloads, synced lyrics, Listen Together, and playlists.
+- [Offline Music Playback Guide](https://music.itsalok.in/blog/offline-music-playback-guide-ryno-music-android): Downloading tracks, albums, and playlists for data-free listening.
+- [Safe APK Installation & VirusTotal Verification](https://music.itsalok.in/blog/safe-apk-installation-virustotal-verification-ryno-music): Verifying checksums and safely installing updates from GitHub Releases.
+- [Ad-Free Music Streaming on Android](https://music.itsalok.in/blog/ad-free-music-streaming-android-ryno-music): How Ryno Music delivers uninterrupted playback without paywalls.
+- [Synced Lyrics & Karaoke Mode](https://music.itsalok.in/blog/synced-lyrics-karaoke-mode-ryno-music): Using real-time time-synced lyrics on Android.
+- [Listen Together Live Music Rooms](https://music.itsalok.in/blog/listen-together-live-music-rooms-ryno-music): Hosting and joining millisecond-synced group listening sessions.
+- [Background Music Playback & Battery Optimization](https://music.itsalok.in/blog/background-music-playback-android-ryno-music): Keeping playback reliable with the screen off across Android OEMs.
+- [Smart Playlists & Queue Management](https://music.itsalok.in/blog/smart-playlists-queue-management-ryno-music): Managing local and streamed collections.
+- [Instant Music Search & Discovery](https://music.itsalok.in/blog/instant-music-search-discovery-ryno-music): Finding songs, artists, albums, and charts quickly.
+- [Open-Source Privacy Architecture](https://music.itsalok.in/blog/open-source-privacy-music-app-ryno-music): Why open source and zero trackers matter for mobile audio.
+
+## Full Documentation
+
+- [Extended LLM Reference](https://music.itsalok.in/llms-full.txt): Detailed technical specifications, FAQ answers, and feature summaries.

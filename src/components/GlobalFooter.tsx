@@ -53,6 +53,14 @@ export function GlobalFooter() {
             Blog
           </Link>
           <Link
+            href="/virustotal"
+            prefetch={true}
+            className="np-btn np-btn--white"
+            style={{ padding: "8px 16px", fontSize: "0.86rem" }}
+          >
+            VirusTotal
+          </Link>
+          <Link
             href="/privacy"
             prefetch={true}
             className="np-btn np-btn--white"

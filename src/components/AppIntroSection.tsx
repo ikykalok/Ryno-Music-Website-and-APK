@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Download, ShieldCheck, Sparkles, Ban, Headphones, Mic2, Code2 } from "lucide-react";
+import { LATEST_VERSION, RELEASES_LATEST_URL } from "@/lib/site-config";
 
 export function AppIntroSection() {
-  const [latestTag, setLatestTag] = useState<string>("v.1.4.9");
+  const [latestTag, setLatestTag] = useState<string>(LATEST_VERSION);
 
   useEffect(() => {
     fetch("/api/latest-release")
@@ -64,17 +65,17 @@ export function AppIntroSection() {
               </div>
 
               <div>
-                <h2 className="np-title" style={{ marginBottom: "12px" }}>
-                  Your entire music world, stripped of ads and clutter.
-                </h2>
-                <p className="np-subtitle" style={{ fontSize: "1.02rem" }}>
-                  Stream lossless audio, save playlists for offline playback, and sing along with real-time synced lyrics in one fast, open-source Android app.
-                </p>
+                  <h2 className="np-title" style={{ marginBottom: "12px" }}>
+                    Listen to every song without ads or subscriptions.
+                  </h2>
+                  <p className="np-subtitle" style={{ fontSize: "1.02rem" }}>
+                    Ryno Music is a free, open-source Android music player with offline downloads, real-time synced lyrics, and live listening rooms.
+                  </p>
               </div>
 
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px" }}>
                 <a
-                  href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest"
+                  href={RELEASES_LATEST_URL}
                   data-download-apk
                   className="np-btn"
                   style={{
@@ -85,7 +86,7 @@ export function AppIntroSection() {
                   }}
                 >
                   <Download size={18} strokeWidth={2.4} />
-                  Download App
+                  Download APK ({latestTag})
                 </a>
 
                 <Link
@@ -95,6 +96,14 @@ export function AppIntroSection() {
                 >
                   <ShieldCheck size={18} strokeWidth={2.4} />
                   VirusTotal Verified
+                </Link>
+
+                <Link
+                  href="/blog/complete-ryno-music-android-setup-guide"
+                  className="np-btn np-btn--white"
+                  style={{ fontSize: "0.95rem", padding: "12px 20px" }}
+                >
+                  Setup Guide
                 </Link>
               </div>
             </div>

@@ -75,7 +75,7 @@ export function SupportSection({ className = "" }: { className?: string }) {
                 Hi, I&apos;m Alok.
               </h2>
               <p className="np-subtitle" style={{ fontSize: "0.98rem" }}>
-                I&apos;m a student and independent developer who built Ryno Music out of a passion for clean, ad-free, distraction-free music listening on Android — combining thoughtful design, fast performance, and open development without corporate clutter.
+                I&apos;m a student and independent Android developer building Ryno Music for listeners who want fast, ad-free playback, offline downloads, and open-source transparency without tracking SDKs.
               </p>
             </div>
 
