@@ -1,215 +1,269 @@
 /* ════════════════════════════════════════════════════════════════════════
-   RYNO MUSIC — SOFT PASTEL NEO-BRUTALIST DESIGN SYSTEM
-   Strictly scoped to .neo-pastel-scope.
+   RYNO MUSIC — PALE SAGE IVORY & MUTED FOREST SAGE DESIGN SYSTEM
+   Strictly scoped to .sage-redesign-scope / .neo-pastel-scope.
    Never leaks to Loading Screen, Navigation Bar, Hero, or DVD Section.
    ════════════════════════════════════════════════════════════════════════ */
 
-.neo-pastel-scope {
-  --np-cream: #FAF9F6;
-  --np-cream-alt: #FAF9F6;
-  --np-white: #FFFFFF;
-  --np-yellow: #FEF9E2;
-  --np-yellow-bright: #FDF3C0;
-  --np-mint: #EFFBF3;
-  --np-peach: #FFF4ED;
-  --np-sky: #EFF6FF;
-  --np-lavender: #F5F1FF;
-  --np-cream-yellow: #FEF9E2;
-  --np-blush: #FFF0F6;
-  --np-accent-sky: #EFF6FF;
-  --np-accent-coral: #FFF0F6;
-  --np-ink: #111111;
-  --np-body: #27272A;
-  --np-muted: #3F3F46;
+:is(.sage-redesign-scope, .neo-pastel-scope) {
+  --sage-canvas: #E5E8CE;
+  --sage-surface: #EEF0DC;
+  --sage-surface-elevated: #F2F4E4;
+  --sage-surface-crisp: #F7F8EE;
+  --sage-accent: #789575;
+  --sage-accent-hover: #627E5F;
+  --sage-tint: #D4DEC9;
+  --sage-tint-soft: rgba(120, 149, 117, 0.16);
+  --sage-ink: #1F291E;
+  --sage-ink-soft: #243023;
+  --sage-body: #4A5848;
+  --sage-muted: #5A6958;
 
-  --np-border: 1.5px solid #111111;
-  --np-border-major: 1.5px solid #111111;
-  --np-shadow-btn: none;
-  --np-shadow-card: none;
-  --np-shadow-major: none;
-  --np-shadow-hover: none;
-  --np-shadow-active: none;
+  --sage-border: 1px solid rgba(120, 149, 117, 0.35);
+  --sage-border-strong: 1.5px solid #789575;
+  --sage-shadow-card: 0 8px 28px rgba(31, 41, 30, 0.045);
+  --sage-shadow-hover: 0 14px 34px rgba(31, 41, 30, 0.085);
 
-  background-color: var(--np-cream);
-  color: var(--np-ink);
-  font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+  background-color: var(--sage-canvas);
+  color: var(--sage-ink);
+  font-family: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-.neo-pastel-scope *,
-.neo-pastel-scope *::before,
-.neo-pastel-scope *::after {
+:is(.sage-redesign-scope, .neo-pastel-scope) *,
+:is(.sage-redesign-scope, .neo-pastel-scope) *::before,
+:is(.sage-redesign-scope, .neo-pastel-scope) *::after {
   box-sizing: border-box;
   font-family: inherit;
 }
 
-.neo-pastel-scope code,
-.neo-pastel-scope pre,
-.neo-pastel-scope .np-mono {
+:is(.sage-redesign-scope, .neo-pastel-scope) code,
+:is(.sage-redesign-scope, .neo-pastel-scope) pre,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-mono {
   font-family: 'JetBrains Mono', monospace;
 }
 
 /* ─── Sections & Containers ───────────────────────────────────────────── */
-.neo-pastel-scope .np-section {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-section {
   position: relative;
   width: 100%;
-  background-color: var(--np-cream);
-  padding: 64px 24px;
+  background-color: var(--sage-canvas);
+  padding: 68px 24px;
   overflow-x: clip;
 }
 
-.neo-pastel-scope .np-section--alt {
-  background-color: var(--np-cream);
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-section--alt {
+  background-color: var(--sage-canvas);
 }
 
-.neo-pastel-scope .np-section--first {
-  padding-top: 76px;
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-section--first {
+  padding-top: 80px;
 }
 
-.neo-pastel-scope .np-container {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-container {
   max-width: 1200px;
   margin: 0 auto;
   width: 100%;
-  padding: 4px; /* Prevents hard offset shadows from clipping */
+  padding: 4px;
 }
 
-.neo-pastel-scope .np-container--narrow {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-container--narrow {
   max-width: 920px;
 }
 
-/* ─── Typography & Section Headings ───────────────────────────────────── */
-.neo-pastel-scope .np-title {
-  font-size: clamp(2rem, 4.2vw, 3.1rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--np-ink);
+/* ─── Typography & Editorial Eyebrows ─────────────────────────────────── */
+:is(.sage-redesign-scope, .neo-pastel-scope) .sage-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage-body);
+}
+
+:is(.sage-redesign-scope, .neo-pastel-scope) .sage-eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 44px;
+  height: 1px;
+  background-color: rgba(120, 149, 117, 0.55);
+}
+
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-title {
+  font-size: clamp(2rem, 4.1vw, 3rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--sage-ink);
   margin: 0;
 }
 
-.neo-pastel-scope .np-subtitle {
-  font-size: clamp(1rem, 1.8vw, 1.15rem);
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--np-body);
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-subtitle {
+  font-size: clamp(1rem, 1.75vw, 1.12rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--sage-body);
   margin: 0;
   max-width: 620px;
 }
 
 /* ─── Pill Badges ─────────────────────────────────────────────────────── */
-.neo-pastel-scope .np-pill {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 15px;
-  border: var(--np-border);
+  gap: 7px;
+  padding: 6px 14px;
+  border: var(--sage-border);
   border-radius: 9999px;
-  box-shadow: var(--np-shadow-btn);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--np-ink);
-  background-color: var(--np-white);
+  color: var(--sage-ink-soft);
+  background-color: var(--sage-surface-crisp);
   line-height: 1.2;
 }
 
-.neo-pastel-scope .np-pill--yellow { background-color: var(--np-yellow); }
-.neo-pastel-scope .np-pill--mint { background-color: var(--np-mint); }
-.neo-pastel-scope .np-pill--peach { background-color: var(--np-peach); }
-.neo-pastel-scope .np-pill--sky { background-color: var(--np-sky); }
-.neo-pastel-scope .np-pill--lavender { background-color: var(--np-lavender); }
-.neo-pastel-scope .np-pill--blush { background-color: var(--np-blush); }
-.neo-pastel-scope .np-pill--dark {
-  background-color: var(--np-ink);
-  color: var(--np-white);
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--yellow,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--mint,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--lavender,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--sky,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--peach,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--blush {
+  background-color: var(--sage-tint);
+  border-color: rgba(120, 149, 117, 0.45);
+  color: var(--sage-ink);
 }
 
-/* ─── Tactile Neo-Brutalist Cards ─────────────────────────────────────── */
-.neo-pastel-scope .np-card {
-  background-color: var(--np-white);
-  border: var(--np-border);
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--dark {
+  background-color: var(--sage-ink);
+  border-color: var(--sage-ink);
+  color: var(--sage-canvas);
+}
+
+/* ─── Elevated Botanical Cards ────────────────────────────────────────── */
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card {
+  background-color: var(--sage-surface-elevated);
+  border: var(--sage-border);
   border-radius: 22px;
-  box-shadow: var(--np-shadow-card);
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--sage-shadow-card);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
 }
 
-.neo-pastel-scope .np-card--major {
-  border: var(--np-border-major);
-  border-radius: 24px;
-  box-shadow: var(--np-shadow-major);
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--major {
+  background-color: var(--sage-surface);
+  border: 1.5px solid rgba(120, 149, 117, 0.45);
+  border-radius: 26px;
+  box-shadow: var(--sage-shadow-card);
 }
 
-.neo-pastel-scope .np-card--interactive:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: var(--np-shadow-hover);
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sage-shadow-hover);
+  border-color: var(--sage-accent);
 }
 
-.neo-pastel-scope .np-card--interactive:active {
-  transform: translate(2px, 2px);
-  box-shadow: var(--np-shadow-active);
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--interactive:active {
+  transform: translateY(0);
 }
 
-.neo-pastel-scope .np-card--yellow { background-color: var(--np-yellow); }
-.neo-pastel-scope .np-card--cream-yellow { background-color: var(--np-cream-yellow); }
-.neo-pastel-scope .np-card--mint { background-color: var(--np-mint); }
-.neo-pastel-scope .np-card--peach { background-color: var(--np-peach); }
-.neo-pastel-scope .np-card--sky { background-color: var(--np-sky); }
-.neo-pastel-scope .np-card--lavender { background-color: var(--np-lavender); }
-.neo-pastel-scope .np-card--blush { background-color: var(--np-blush); }
-.neo-pastel-scope .np-card--white { background-color: var(--np-white); }
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--yellow,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--cream-yellow {
+  background-color: var(--sage-surface);
+}
 
-/* ─── Icon Box ────────────────────────────────────────────────────────── */
-.neo-pastel-scope .np-icon-box {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background-color: var(--np-white);
-  border: var(--np-border);
-  box-shadow: var(--np-shadow-btn);
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--mint {
+  background-color: #E8EDDA;
+}
+
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--peach,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--blush {
+  background-color: var(--sage-surface-crisp);
+}
+
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--sky,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--lavender {
+  background-color: #EBEFE0;
+}
+
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--white {
+  background-color: var(--sage-surface-elevated);
+}
+
+/* ─── Circular / Soft Botanical Icon Badges ───────────────────────────── */
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: var(--sage-surface-crisp);
+  border: 1px solid rgba(120, 149, 117, 0.48);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--np-ink);
+  color: var(--sage-accent-hover);
   flex-shrink: 0;
 }
 
-/* ─── Tactile Pill Buttons ────────────────────────────────────────────── */
-.neo-pastel-scope .np-btn {
+/* ─── Botanical Pill Buttons ──────────────────────────────────────────── */
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 12px 24px;
-  border: var(--np-border);
+  border: 1px solid var(--sage-accent);
   border-radius: 9999px;
-  box-shadow: var(--np-shadow-btn);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--np-ink);
-  background-color: var(--np-yellow-bright);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--sage-surface-crisp);
+  background-color: var(--sage-accent);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
-.neo-pastel-scope .np-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: var(--np-shadow-card);
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn:hover {
+  transform: translateY(-1px);
+  background-color: var(--sage-accent-hover);
+  border-color: var(--sage-accent-hover);
 }
 
-.neo-pastel-scope .np-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: var(--np-shadow-active);
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn:active {
+  transform: translateY(0);
 }
 
-.neo-pastel-scope .np-btn--white { background-color: var(--np-white); }
-.neo-pastel-scope .np-btn--mint { background-color: var(--np-mint); }
-.neo-pastel-scope .np-btn--lavender { background-color: var(--np-lavender); }
-.neo-pastel-scope .np-btn--sky { background-color: var(--np-sky); }
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--white {
+  background-color: var(--sage-surface-crisp);
+  border-color: rgba(120, 149, 117, 0.55);
+  color: var(--sage-ink);
+}
 
-.neo-pastel-scope .np-btn-icon {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--white:hover {
+  background-color: var(--sage-tint);
+  border-color: var(--sage-accent);
+  color: var(--sage-ink);
+}
+
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--mint,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--lavender,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--sky {
+  background-color: var(--sage-tint);
+  border-color: rgba(120, 149, 117, 0.5);
+  color: var(--sage-ink);
+}
+
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--mint:hover,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--lavender:hover,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--sky:hover {
+  background-color: #C7D4BA;
+  border-color: var(--sage-accent);
+}
+
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn-icon {
   width: 44px;
   height: 44px;
   padding: 0;
@@ -217,15 +271,15 @@
 }
 
 /* ─── Slim-Bezel Tilted Phone Mockup & rAF Marquee (Screenshot Showcase) ─ */
-.neo-pastel-scope .np-marquee-viewport {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-viewport {
   position: relative;
   width: 100%;
   overflow: hidden;
   padding: 48px 0 56px 0;
 }
 
-.neo-pastel-scope .np-marquee-fade-left,
-.neo-pastel-scope .np-marquee-fade-right {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-fade-left,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-fade-right {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -234,17 +288,17 @@
   pointer-events: none;
 }
 
-.neo-pastel-scope .np-marquee-fade-left {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-fade-left {
   left: 0;
-  background: linear-gradient(to right, #FAF9F6 0%, rgba(250, 249, 246, 0) 100%);
+  background: linear-gradient(to right, #E5E8CE 0%, rgba(229, 232, 206, 0) 100%);
 }
 
-.neo-pastel-scope .np-marquee-fade-right {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-fade-right {
   right: 0;
-  background: linear-gradient(to left, #FAF9F6 0%, rgba(250, 249, 246, 0) 100%);
+  background: linear-gradient(to left, #E5E8CE 0%, rgba(229, 232, 206, 0) 100%);
 }
 
-.neo-pastel-scope .np-marquee-track {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-track {
   display: flex;
   align-items: center;
   gap: 28px;
@@ -252,38 +306,38 @@
   will-change: transform;
 }
 
-.neo-pastel-scope .np-phone-slim {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-slim {
   position: relative;
   flex: 0 0 auto;
   width: 228px;
-  background-color: #111111;
+  background-color: #1F291E;
   padding: 6px;
   border-radius: 30px;
-  border: 1.5px solid #111111;
-  box-shadow: none;
+  border: 1.5px solid rgba(120, 149, 117, 0.55);
+  box-shadow: 0 12px 28px rgba(31, 41, 30, 0.12);
   transform: rotate(-4deg) scale(1);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
   z-index: 1;
   cursor: pointer;
 }
 
-.neo-pastel-scope .np-phone-slim:hover,
-.neo-pastel-scope .np-phone-slim.is-hovered {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-slim:hover,
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-slim.is-hovered {
   transform: rotate(0deg) scale(1.08);
-  box-shadow: none;
+  box-shadow: 0 20px 40px rgba(31, 41, 30, 0.18);
   z-index: 30;
 }
 
-.neo-pastel-scope .np-phone-slim-screen {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-slim-screen {
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 19.5;
   border-radius: 24px;
   overflow: hidden;
-  background-color: #111111;
+  background-color: #1F291E;
 }
 
-.neo-pastel-scope .np-phone-punchhole {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-punchhole {
   position: absolute;
   top: 10px;
   left: 50%;
@@ -291,14 +345,14 @@
   width: 11px;
   height: 11px;
   border-radius: 9999px;
-  background-color: #111111;
+  background-color: #1F291E;
   border: 1.5px solid rgba(255, 255, 255, 0.14);
   z-index: 10;
   pointer-events: none;
 }
 
 /* ─── Responsive Grids ────────────────────────────────────────────────── */
-.neo-pastel-scope .np-intro-grid {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-intro-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 32px;
@@ -306,75 +360,75 @@
 }
 
 @media (min-width: 1024px) {
-  .neo-pastel-scope .np-intro-grid {
+  :is(.sage-redesign-scope, .neo-pastel-scope) .np-intro-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .neo-pastel-scope .np-intro-left {
+  :is(.sage-redesign-scope, .neo-pastel-scope) .np-intro-left {
     grid-column: span 7 / span 7;
   }
-  .neo-pastel-scope .np-intro-right {
+  :is(.sage-redesign-scope, .neo-pastel-scope) .np-intro-right {
     grid-column: span 5 / span 5;
   }
 }
 
-.neo-pastel-scope .np-bento-2x2 {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-bento-2x2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
-.neo-pastel-scope .np-bento-mini {
-  border: 1.5px solid #111111;
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-bento-mini {
+  border: 1px solid rgba(120, 149, 117, 0.38);
   border-radius: 18px;
-  box-shadow: none;
+  background-color: var(--sage-surface-crisp);
   padding: 16px;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
 }
 
-.neo-pastel-scope .np-bento-mini:hover {
-  transform: translateY(-2px) rotate(0deg) !important;
-  box-shadow: none;
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-bento-mini:hover {
+  transform: translateY(-2px);
+  border-color: var(--sage-accent);
 }
 
-.neo-pastel-scope .np-features-grid {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-features-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 20px;
 }
 
 @media (min-width: 640px) {
-  .neo-pastel-scope .np-features-grid {
+  :is(.sage-redesign-scope, .neo-pastel-scope) .np-features-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
-  .neo-pastel-scope .np-features-grid {
+  :is(.sage-redesign-scope, .neo-pastel-scope) .np-features-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-.neo-pastel-scope .np-support-grid {
+:is(.sage-redesign-scope, .neo-pastel-scope) .np-support-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 24px;
 }
 
 @media (min-width: 960px) {
-  .neo-pastel-scope .np-support-grid {
+  :is(.sage-redesign-scope, .neo-pastel-scope) .np-support-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* ─── Responsive Adjustments ──────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .neo-pastel-scope .np-section {
+  :is(.sage-redesign-scope, .neo-pastel-scope) .np-section {
     padding: 52px 16px;
   }
-  .neo-pastel-scope .np-section--first {
+  :is(.sage-redesign-scope, .neo-pastel-scope) .np-section--first {
     padding-top: 60px;
   }
-  .neo-pastel-scope .np-phone-frame {
+  :is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-frame {
     width: 215px;
   }
 }

@@ -104,7 +104,7 @@ export default function TermsPage() {
       />
       <SiteNav />
       <main
-        className="neo-pastel-scope"
+        className="sage-redesign-scope neo-pastel-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -119,8 +119,8 @@ export default function TermsPage() {
               <ArrowLeft size={16} strokeWidth={2.4} />
               Back to Home
             </Link>
-            <nav aria-label="Breadcrumb" style={{ fontSize: "0.84rem", fontWeight: 700, color: "#3F3F46" }}>
-              <Link href="/" style={{ color: "#111111", textDecoration: "none" }}>Home</Link>
+            <nav aria-label="Breadcrumb" style={{ fontSize: "0.84rem", fontWeight: 600, color: "#4A5848" }}>
+              <Link href="/" style={{ color: "#1F291E", textDecoration: "none" }}>Home</Link>
               <span style={{ margin: "0 8px" }}>/</span>
               <span>Terms &amp; Conditions</span>
             </nav>
@@ -158,16 +158,16 @@ export default function TermsPage() {
                   <span className="np-pill np-pill--mint" style={{ padding: "4px 12px", fontSize: "0.75rem" }}>
                     {sec.num}
                   </span>
-                  <h2 style={{ fontSize: "1.2rem", fontWeight: 800, margin: 0, color: "#111111" }}>
+                  <h2 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "#1F291E" }}>
                     {sec.title}
                   </h2>
                 </div>
-                <p style={{ fontSize: "0.96rem", fontWeight: 500, lineHeight: 1.65, margin: "0 0 14px 0", color: "#27272A" }}>
+                <p style={{ fontSize: "0.96rem", fontWeight: 400, lineHeight: 1.68, margin: "0 0 14px 0", color: "#4A5848" }}>
                   {sec.body}
                 </p>
                 <ul style={{ margin: 0, paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "6px" }}>
                   {sec.bullets.map((b) => (
-                    <li key={b} style={{ fontSize: "0.92rem", fontWeight: 600, color: "#111111" }}>
+                    <li key={b} style={{ fontSize: "0.92rem", fontWeight: 500, color: "#1F291E" }}>
                       {b}
                     </li>
                   ))}

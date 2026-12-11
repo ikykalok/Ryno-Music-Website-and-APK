@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Download, Heart, Copy, Check, Coffee, Sparkles } from "lucide-react";
+import { RELEASES_LATEST_URL } from "@/lib/site-config";
 
 function GithubIcon() {
   return (
@@ -23,7 +24,19 @@ function InstagramIcon() {
 
 export function SupportSection({ className = "" }: { className?: string }) {
   const [copied, setCopied] = useState(false);
+  const [downloadUrl, setDownloadUrl] = useState(RELEASES_LATEST_URL);
+  const [hasApk, setHasApk] = useState(false);
   const upiId = "7014180967@fam";
+
+  useEffect(() => {
+    fetch("/api/latest-apk")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.downloadUrl) setDownloadUrl(data.downloadUrl);
+        if (typeof data?.hasApk === "boolean") setHasApk(data.hasApk);
+      })
+      .catch(() => {});
+  }, []);
 
   const handleCopyUpi = async () => {
     try {
@@ -95,9 +108,8 @@ export function SupportSection({ className = "" }: { className?: string }) {
                 href="https://www.instagram.com/ikyk.alok?cnvx=aW5xdm51YTF4Yjh3"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="np-btn"
+                className="np-btn np-btn--mint"
                 style={{
-                  backgroundColor: "#FFF0F6",
                   padding: "11px 20px",
                   fontSize: "0.92rem",
                 }}
@@ -137,12 +149,14 @@ export function SupportSection({ className = "" }: { className?: string }) {
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
               <a
-                href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest"
+                href={downloadUrl}
+                target={hasApk ? undefined : "_blank"}
+                rel={hasApk ? undefined : "noopener noreferrer"}
                 data-download-apk
                 className="np-btn"
-                style={{ padding: "12px 22px", fontSize: "0.95rem" }}
+                style={{ padding: "12px 22px", fontSize: "0.94rem" }}
               >
-                <Download size={17} strokeWidth={2.4} />
+                <Download size={17} strokeWidth={2.2} />
                 Download App
               </a>
 
@@ -150,9 +164,8 @@ export function SupportSection({ className = "" }: { className?: string }) {
                 href="https://buymeacoffee.com/ikyk"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="np-btn"
+                className="np-btn np-btn--mint"
                 style={{
-                  backgroundColor: "#FDF3C0",
                   padding: "12px 20px",
                   fontSize: "0.92rem",
                 }}

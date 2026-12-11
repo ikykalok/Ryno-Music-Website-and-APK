@@ -154,7 +154,7 @@ export default async function BlogPostPage({
     <>
       <SiteNav />
       <main
-        className="neo-pastel-scope"
+        className="sage-redesign-scope neo-pastel-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -179,15 +179,15 @@ export default async function BlogPostPage({
               gap: "8px",
               marginBottom: "22px",
               fontSize: "0.86rem",
-              fontWeight: 700,
-              color: "#3F3F46",
+              fontWeight: 600,
+              color: "#4A5848",
             }}
           >
-            <Link href="/" style={{ color: "#111111", textDecoration: "none" }}>
+            <Link href="/" style={{ color: "#1F291E", textDecoration: "none" }}>
               Home
             </Link>
             <ChevronRight size={14} strokeWidth={2.5} />
-            <Link href="/blog" style={{ color: "#111111", textDecoration: "none" }}>
+            <Link href="/blog" style={{ color: "#1F291E", textDecoration: "none" }}>
               Blog
             </Link>
             <ChevronRight size={14} strokeWidth={2.5} />
@@ -196,7 +196,7 @@ export default async function BlogPostPage({
 
           {/* Article Header Card */}
           <header
-            className="np-card np-card--major np-card--yellow"
+            className="np-card np-card--major"
             style={{ padding: "clamp(24px, 4vw, 44px)", marginBottom: "32px" }}
           >
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginBottom: "16px" }}>
@@ -221,8 +221,8 @@ export default async function BlogPostPage({
                 alignItems: "center",
                 gap: "18px",
                 fontSize: "0.88rem",
-                fontWeight: 700,
-                color: "#111111",
+                fontWeight: 600,
+                color: "#1F291E",
               }}
             >
               <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
@@ -234,7 +234,7 @@ export default async function BlogPostPage({
                 Published {post.date}
               </span>
               {post.updatedAt && post.updatedAt !== post.date && (
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#3F3F46" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#4A5848" }}>
                   Updated {post.updatedAt}
                 </span>
               )}
@@ -279,10 +279,10 @@ export default async function BlogPostPage({
                 }}
               >
                 <div style={{ maxWidth: "460px" }}>
-                  <h3 style={{ fontSize: "1.15rem", fontWeight: 800, margin: "0 0 6px 0", color: "#111111" }}>
+                  <h3 style={{ fontSize: "1.15rem", fontWeight: 700, margin: "0 0 6px 0", color: "#1F291E" }}>
                     Listen ad-free with Ryno Music
                   </h3>
-                  <p style={{ fontSize: "0.9rem", fontWeight: 500, margin: 0, color: "#27272A" }}>
+                  <p style={{ fontSize: "0.9rem", fontWeight: 400, margin: 0, color: "#4A5848" }}>
                     Open-source Android music player with offline playback, synced lyrics, and zero trackers.
                   </p>
                 </div>
@@ -318,8 +318,8 @@ export default async function BlogPostPage({
                             href={`#${h.id}`}
                             style={{
                               fontSize: "0.86rem",
-                              fontWeight: 600,
-                              color: "#111111",
+                              fontWeight: 500,
+                              color: "#1F291E",
                               textDecoration: "none",
                               lineHeight: 1.4,
                               display: "block",
@@ -343,7 +343,7 @@ export default async function BlogPostPage({
           {/* Related Posts */}
           {related.length > 0 && (
             <section style={{ marginTop: "48px" }} aria-label="Related Articles">
-              <h2 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "18px", color: "#111111" }}>
+              <h2 style={{ fontSize: "1.5rem", fontWeight: 700, marginBottom: "18px", color: "#1F291E" }}>
                 Related Guides
               </h2>
               <div
@@ -358,15 +358,15 @@ export default async function BlogPostPage({
                     key={rel.slug}
                     href={`/blog/${rel.slug}`}
                     className="np-card np-card--interactive np-card--white"
-                    style={{ padding: "20px", textDecoration: "none", color: "#111111" }}
+                    style={{ padding: "20px", textDecoration: "none", color: "#1F291E" }}
                   >
                     <span className="np-pill np-pill--lavender" style={{ padding: "3px 10px", fontSize: "0.7rem", marginBottom: "10px" }}>
                       {rel.category}
                     </span>
-                    <h3 style={{ fontSize: "1.05rem", fontWeight: 800, lineHeight: 1.35, margin: "0 0 6px 0" }}>
+                    <h3 style={{ fontSize: "1.05rem", fontWeight: 700, lineHeight: 1.35, margin: "0 0 6px 0" }}>
                       {rel.title}
                     </h3>
-                    <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "#3F3F46" }}>
+                    <span style={{ fontSize: "0.78rem", fontWeight: 500, color: "#4A5848" }}>
                       {rel.readingTime}
                     </span>
                   </Link>

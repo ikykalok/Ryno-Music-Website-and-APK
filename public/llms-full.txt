@@ -6,9 +6,10 @@
 
 - **Name:** Ryno Music
 - **Canonical URL:** https://music.itsalok.in
-- **Latest Release:** v.1.4.9 (auto-synced with GitHub Releases)
-- **Official APK Download:** https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest
-- **Source Repository:** https://github.com/ikykalok/Rera-Music-Website-and-APK
+- **Latest Release:** Auto-synced with GitHub Releases (`ikykalok/Ryno-App`)
+- **Official APK Download:** https://github.com/ikykalok/Ryno-App/releases
+- **App Repository:** https://github.com/ikykalok/Ryno-App
+- **Website Repository:** https://github.com/ikykalok/Ryno-Website
 - **Developer:** Alok (Independent Student Developer)
   - GitHub: https://github.com/ikykalok
   - Instagram: https://www.instagram.com/ikyk.alok?cnvx=aW5xdm51YTF4Yjh3

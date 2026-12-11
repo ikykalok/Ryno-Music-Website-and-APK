@@ -40,7 +40,7 @@ const NAV_HTML = `
         <a href="/#top" class="nav-link" data-home-hash="top">Home</a>
         <a href="/#features" class="nav-link" data-home-hash="features">Explore</a>
         <a href="/#about" class="nav-link" data-home-hash="about">About</a>
-        <a href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest" class="nav-cta" target="_blank" rel="noopener" data-download-apk>
+        <a href="https://github.com/ikykalok/Ryno-App/releases" class="nav-cta" target="_blank" rel="noopener" data-download-apk>
           <svg class="nav-cta-ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -77,7 +77,7 @@ const MENU_HTML = `
         <li><a href="/#top" class="menu-link" data-home-hash="top"><span class="num">01</span><span class="word">Home</span></a></li>
         <li><a href="/#features" class="menu-link" data-home-hash="features"><span class="num">02</span><span class="word">Explore</span></a></li>
         <li><a href="/#about" class="menu-link" data-home-hash="about"><span class="num">03</span><span class="word">About</span></a></li>
-        <li><a href="https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest" class="menu-link" target="_blank" rel="noopener" data-download-apk><span class="num">04</span><span class="word">Download App</span></a></li>
+        <li><a href="https://github.com/ikykalok/Ryno-App/releases" class="menu-link" target="_blank" rel="noopener" data-download-apk><span class="num">04</span><span class="word">Download App</span></a></li>
       </ul>
     </nav>
     <p class="menu-footer">JAIPUR, IN</p>
@@ -1124,10 +1124,10 @@ customElements.define('site-footer', SiteFooter);
    and dynamically updates all "Download App" buttons across the website.
    ════════════════════════════════════════════════════════════════════════ */
 (function initRynoReleaseUpdater() {
-  const GITHUB_REPO = 'ikykalok/Rera-Music-Website-and-APK';
-  const API_ENDPOINT = '/api/latest-release';
+  const GITHUB_REPO = 'ikykalok/Ryno-App';
+  const API_ENDPOINT = '/api/latest-apk';
   const GITHUB_FALLBACK_API = 'https://api.github.com/repos/' + GITHUB_REPO + '/releases?per_page=10';
-  const DEFAULT_FALLBACK_URL = 'https://github.com/' + GITHUB_REPO + '/releases/latest';
+  const DEFAULT_FALLBACK_URL = 'https://github.com/' + GITHUB_REPO + '/releases';
   const STORAGE_KEY = 'ryno_latest_release_info';
   let isFetching = false;
   let lastFetchTime = 0;
@@ -1140,6 +1140,7 @@ customElements.define('site-footer', SiteFooter);
       'a.menu-link[data-download-apk]',
       'a.menu-link[href*="releases"]',
       'a[data-download-apk]',
+      'a[href*="Ryno-App/releases"]',
       'a[href*="Rera-Music-Website-and-APK/releases"]',
       'a[href*="Tera-Music-apk"]',
       'a[href*="github.com"][href*="/releases"]'

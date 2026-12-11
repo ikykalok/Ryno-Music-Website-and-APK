@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
       />
       <SiteNav />
       <main
-        className="neo-pastel-scope"
+        className="sage-redesign-scope neo-pastel-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -129,8 +129,8 @@ export default function PrivacyPolicyPage() {
               <ArrowLeft size={16} strokeWidth={2.4} />
               Back to Home
             </Link>
-            <nav aria-label="Breadcrumb" style={{ fontSize: "0.84rem", fontWeight: 700, color: "#3F3F46" }}>
-              <Link href="/" style={{ color: "#111111", textDecoration: "none" }}>Home</Link>
+            <nav aria-label="Breadcrumb" style={{ fontSize: "0.84rem", fontWeight: 600, color: "#4A5848" }}>
+              <Link href="/" style={{ color: "#1F291E", textDecoration: "none" }}>Home</Link>
               <span style={{ margin: "0 8px" }}>/</span>
               <span>Privacy Policy</span>
             </nav>
@@ -174,10 +174,10 @@ export default function PrivacyPolicyPage() {
                   {item.icon}
                 </div>
                 <div>
-                  <h2 style={{ fontSize: "1.02rem", fontWeight: 800, margin: "0 0 4px 0", color: "#111111" }}>
+                  <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: "0 0 4px 0", color: "#1F291E" }}>
                     {item.title}
                   </h2>
-                  <p style={{ fontSize: "0.88rem", fontWeight: 500, lineHeight: 1.5, margin: 0, color: "#27272A" }}>
+                  <p style={{ fontSize: "0.88rem", fontWeight: 400, lineHeight: 1.55, margin: 0, color: "#4A5848" }}>
                     {item.desc}
                   </p>
                 </div>
@@ -197,11 +197,11 @@ export default function PrivacyPolicyPage() {
                   <span className="np-pill np-pill--yellow" style={{ padding: "4px 12px", fontSize: "0.75rem" }}>
                     {sec.num}
                   </span>
-                  <h2 style={{ fontSize: "1.2rem", fontWeight: 800, margin: 0, color: "#111111" }}>
+                  <h2 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "#1F291E" }}>
                     {sec.title}
                   </h2>
                 </div>
-                <p style={{ fontSize: "0.96rem", fontWeight: 500, lineHeight: 1.65, margin: 0, color: "#27272A" }}>
+                <p style={{ fontSize: "0.96rem", fontWeight: 400, lineHeight: 1.68, margin: 0, color: "#4A5848" }}>
                   {sec.body}
                 </p>
               </section>

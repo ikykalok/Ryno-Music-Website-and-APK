@@ -32,8 +32,11 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
             return (
               <div
                 key={item.id}
-                className={`np-card ${isOpen ? "np-card--cream-yellow" : "np-card--white"}`}
-                style={{ overflow: "hidden" }}
+                className={`np-card ${isOpen ? "np-card--mint" : "np-card--white"}`}
+                style={{
+                  overflow: "hidden",
+                  borderColor: isOpen ? "#789575" : undefined,
+                }}
               >
                 <button
                   type="button"
@@ -50,14 +53,14 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                     border: "none",
                     cursor: "pointer",
                     textAlign: "left",
-                    color: "#111111",
+                    color: "#1F291E",
                   }}
                 >
                   <span
                     style={{
-                      fontSize: "1.06rem",
-                      fontWeight: 800,
-                      lineHeight: 1.35,
+                      fontSize: "1.05rem",
+                      fontWeight: 600,
+                      lineHeight: 1.4,
                       letterSpacing: "-0.01em",
                     }}
                   >
@@ -70,12 +73,14 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                       width: "34px",
                       height: "34px",
                       borderRadius: "9999px",
-                      border: "1.5px solid #111111",
-                      backgroundColor: isOpen ? "#FDF3C0" : "#FFFFFF",
+                      border: "1px solid rgba(120, 149, 117, 0.55)",
+                      backgroundColor: isOpen ? "#789575" : "#F7F8EE",
+                      color: isOpen ? "#F7F8EE" : "#1F291E",
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
+                      transition: "background-color 0.2s ease, color 0.2s ease",
                     }}
                   >
                     {isOpen ? (
@@ -91,9 +96,9 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                     style={{
                       padding: "0 24px 22px 24px",
                       fontSize: "0.96rem",
-                      fontWeight: 500,
-                      lineHeight: 1.65,
-                      color: "#27272A",
+                      fontWeight: 400,
+                      lineHeight: 1.68,
+                      color: "#4A5848",
                     }}
                   >
                     <p style={{ margin: 0 }}>{item.answer}</p>

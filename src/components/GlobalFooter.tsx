@@ -5,11 +5,11 @@ import Link from "next/link";
 export function GlobalFooter() {
   return (
     <footer
-      className="neo-pastel-scope"
+      className="sage-redesign-scope neo-pastel-scope"
       role="contentinfo"
       style={{
-        backgroundColor: "#FAF9F6",
-        borderTop: "1.5px solid #111111",
+        backgroundColor: "#E5E8CE",
+        borderTop: "1px solid rgba(120, 149, 117, 0.45)",
         padding: "28px 24px",
         width: "100%",
       }}
@@ -27,9 +27,9 @@ export function GlobalFooter() {
         <p
           style={{
             margin: 0,
-            fontSize: "0.92rem",
-            fontWeight: 700,
-            color: "#111111",
+            fontSize: "0.9rem",
+            fontWeight: 600,
+            color: "#1F291E",
           }}
         >
           © {new Date().getFullYear()} Ryno Music. All rights reserved.
@@ -41,14 +41,14 @@ export function GlobalFooter() {
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
-            gap: "12px",
+            gap: "10px",
           }}
         >
           <Link
             href="/blog"
             prefetch={true}
             className="np-btn"
-            style={{ padding: "8px 16px", fontSize: "0.86rem" }}
+            style={{ padding: "8px 18px", fontSize: "0.86rem" }}
           >
             Blog
           </Link>

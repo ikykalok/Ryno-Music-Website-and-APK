@@ -10,7 +10,7 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
 
   return (
     <section style={{ marginTop: "42px" }} aria-label="Frequently Asked Questions">
-      <h2 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "18px", color: "#111111" }}>
+      <h2 style={{ fontSize: "1.48rem", fontWeight: 700, marginBottom: "18px", color: "#1F291E" }}>
         Frequently Asked Questions
       </h2>
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -19,8 +19,11 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
           return (
             <div
               key={idx}
-              className={`np-card ${isOpen ? "np-card--cream-yellow" : "np-card--white"}`}
-              style={{ overflow: "hidden" }}
+              className={`np-card ${isOpen ? "np-card--mint" : "np-card--white"}`}
+              style={{
+                overflow: "hidden",
+                borderColor: isOpen ? "#789575" : undefined,
+              }}
             >
               <button
                 type="button"
@@ -37,10 +40,10 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
                   border: "none",
                   cursor: "pointer",
                   textAlign: "left",
-                  color: "#111111",
+                  color: "#1F291E",
                 }}
               >
-                <span style={{ fontSize: "1rem", fontWeight: 800, lineHeight: 1.35 }}>
+                <span style={{ fontSize: "1rem", fontWeight: 600, lineHeight: 1.4 }}>
                   {faq.question}
                 </span>
                 <span
@@ -49,8 +52,9 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
                     width: "30px",
                     height: "30px",
                     borderRadius: "9999px",
-                    border: "1.5px solid #111111",
-                    backgroundColor: isOpen ? "#FDF3C0" : "#FFFFFF",
+                    border: "1px solid rgba(120, 149, 117, 0.55)",
+                    backgroundColor: isOpen ? "#789575" : "#F7F8EE",
+                    color: isOpen ? "#F7F8EE" : "#1F291E",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -61,7 +65,7 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
                 </span>
               </button>
               {isOpen && (
-                <div style={{ padding: "0 20px 18px 20px", fontSize: "0.94rem", fontWeight: 500, lineHeight: 1.65, color: "#27272A" }}>
+                <div style={{ padding: "0 20px 18px 20px", fontSize: "0.94rem", fontWeight: 400, lineHeight: 1.68, color: "#4A5848" }}>
                   {faq.answer}
                 </div>
               )}

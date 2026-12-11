@@ -1,10 +1,11 @@
 export const SITE_URL = "https://music.itsalok.in";
 export const SITE_NAME = "Ryno Music";
-export const LATEST_VERSION = "v.1.4.9";
-export const RELEASES_LATEST_URL =
-  "https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest";
-export const GITHUB_REPO_URL =
-  "https://github.com/ikykalok/Rera-Music-Website-and-APK";
+export const APP_REPO_OWNER = "ikykalok";
+export const APP_REPO_NAME = "Ryno-App";
+export const LATEST_VERSION = "Latest";
+export const RELEASES_LATEST_URL = `https://github.com/${APP_REPO_OWNER}/${APP_REPO_NAME}/releases`;
+export const APP_REPO_URL = `https://github.com/${APP_REPO_OWNER}/${APP_REPO_NAME}`;
+export const WEBSITE_REPO_URL = "https://github.com/ikykalok/Ryno-Website";
 
 export const AUTHOR_PERSON = {
   "@type": "Person",

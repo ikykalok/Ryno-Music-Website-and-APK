@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 
-export const revalidate = 60; // Edge / ISR cache for 60 seconds
+export const revalidate = 300;
 
 const REPO_OWNER = "ikykalok";
-const REPO_NAME = "Rera-Music-Website-and-APK";
+const REPO_NAME = "Ryno-App";
+const GITHUB_LATEST_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
 const GITHUB_RELEASES_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=10`;
-const DEFAULT_FALLBACK_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
+const RELEASES_PAGE_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases`;
 
 export interface ReleaseAsset {
   id?: number;
@@ -28,37 +29,61 @@ export interface GithubReleaseItem {
   assets?: ReleaseAsset[];
 }
 
-interface CachedPayload {
+export interface LatestApkPayload {
+  hasApk: boolean;
+  version: string;
   tag: string;
   name: string;
+  fileName: string | null;
+  fileSize: string | null;
   body: string | null;
-  publishedAt: string;
+  publishedAt: string | null;
+  releaseUrl: string;
+  releasesUrl: string;
   htmlUrl: string;
+  downloadUrl: string;
   apk: {
     name: string;
     size: number;
+    formattedSize: string;
     downloadCount: number;
     downloadUrl: string;
   } | null;
-  downloadUrl: string;
   cached?: boolean;
   timestamp?: number;
 }
 
-// In-memory fallback cache to ensure 100% uptime even if GitHub API is down or rate-limited
-let lastSuccessfulRelease: CachedPayload | null = null;
+let lastSuccessfulRelease: LatestApkPayload | null = null;
 
-/**
- * Finds the most relevant APK asset for a release using tiered priority matching.
- * Handles exact user convention ("Ryno Music v.1.1.1.apk"), variations ("Ryno.Music.v1.4.9.apk"),
- * and generic APK naming formats.
- */
+function formatBytesToMb(bytes?: number): string | null {
+  if (!bytes || bytes <= 0) return null;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function emptyFallbackPayload(): LatestApkPayload {
+  return {
+    hasApk: false,
+    version: "Latest",
+    tag: "Latest",
+    name: "Ryno Music",
+    fileName: null,
+    fileSize: null,
+    body: null,
+    publishedAt: null,
+    releaseUrl: RELEASES_PAGE_URL,
+    releasesUrl: RELEASES_PAGE_URL,
+    htmlUrl: RELEASES_PAGE_URL,
+    downloadUrl: RELEASES_PAGE_URL,
+    apk: null,
+    cached: false,
+    timestamp: Date.now(),
+  };
+}
+
 function findBestApkAsset(assets: ReleaseAsset[], tagName: string): ReleaseAsset | null {
   if (!Array.isArray(assets) || assets.length === 0) return null;
 
   const cleanVersion = tagName.replace(/^[vV]\.?/, "").trim();
-
-  // Filter all assets that have an .apk extension and a valid browser_download_url
   const apkAssets = assets.filter(
     (a) =>
       typeof a.name === "string" &&
@@ -69,43 +94,82 @@ function findBestApkAsset(assets: ReleaseAsset[], tagName: string): ReleaseAsset
 
   if (apkAssets.length === 0) return null;
 
-  // Priority 1: Exact user specification: "Ryno Music v.X.Y.Z.apk" or "Ryno Music vX.Y.Z.apk"
-  const exactPatterns = [
-    new RegExp(`^ryno\\s*music\\s*v\\.?${cleanVersion.replace(/\./g, "\\.")}\\.apk$`, "i"),
-    new RegExp(`^ryno[._]music[._]v\\.?${cleanVersion.replace(/\./g, "\\.")}\\.apk$`, "i"),
-  ];
+  if (cleanVersion) {
+    const escVer = cleanVersion.replace(/\./g, "\\.");
+    const exactPatterns = [
+      new RegExp(`^ryno\\s*music\\s*v\\.?${escVer}\\.apk$`, "i"),
+      new RegExp(`^ryno[._-]music[._-]v\\.?${escVer}\\.apk$`, "i"),
+    ];
+    for (const pattern of exactPatterns) {
+      const matched = apkAssets.find((a) => a.name && pattern.test(a.name));
+      if (matched) return matched;
+    }
 
-  for (const pattern of exactPatterns) {
-    const matched = apkAssets.find((a) => a.name && pattern.test(a.name));
-    if (matched) return matched;
+    const brandedVersionMatch = apkAssets.find(
+      (a) =>
+        a.name &&
+        a.name.toLowerCase().includes("ryno") &&
+        a.name.includes(cleanVersion)
+    );
+    if (brandedVersionMatch) return brandedVersionMatch;
+
+    const versionMatch = apkAssets.find((a) => a.name && a.name.includes(cleanVersion));
+    if (versionMatch) return versionMatch;
   }
 
-  // Priority 2: Contains clean version number and word "ryno"
-  const brandedVersionMatch = apkAssets.find(
-    (a) =>
-      a.name &&
-      a.name.toLowerCase().includes("ryno") &&
-      a.name.includes(cleanVersion)
-  );
-  if (brandedVersionMatch) return brandedVersionMatch;
-
-  // Priority 3: Contains clean version number
-  const versionMatch = apkAssets.find((a) => a.name && a.name.includes(cleanVersion));
-  if (versionMatch) return versionMatch;
-
-  // Priority 4: Contains "ryno" and ends with .apk
   const rynoApk = apkAssets.find((a) => a.name && a.name.toLowerCase().includes("ryno"));
   if (rynoApk) return rynoApk;
 
-  // Priority 5: First available APK
   return apkAssets[0];
+}
+
+function buildPayloadFromRelease(release: GithubReleaseItem, apkAsset: ReleaseAsset | null): LatestApkPayload {
+  const version = release.tag_name || release.name || "Latest";
+  const formattedSize = formatBytesToMb(apkAsset?.size) || "—";
+  const downloadUrl =
+    apkAsset?.browser_download_url || release.html_url || RELEASES_PAGE_URL;
+
+  return {
+    hasApk: Boolean(apkAsset?.browser_download_url),
+    version,
+    tag: version,
+    name: release.name || `Ryno Music ${version}`,
+    fileName: apkAsset?.name || null,
+    fileSize: apkAsset ? formattedSize : null,
+    body: release.body,
+    publishedAt: release.published_at || null,
+    releaseUrl: release.html_url || RELEASES_PAGE_URL,
+    releasesUrl: RELEASES_PAGE_URL,
+    htmlUrl: release.html_url || RELEASES_PAGE_URL,
+    downloadUrl,
+    apk: apkAsset
+      ? {
+          name: apkAsset.name || `Ryno Music ${version}.apk`,
+          size: apkAsset.size || 0,
+          formattedSize,
+          downloadCount: apkAsset.download_count || 0,
+          downloadUrl: apkAsset.browser_download_url || downloadUrl,
+        }
+      : null,
+    cached: false,
+    timestamp: Date.now(),
+  };
+}
+
+function respondWithCacheHeaders(payload: LatestApkPayload) {
+  return NextResponse.json(payload, {
+    status: 200,
+    headers: {
+      "Cache-Control": "s-maxage=300, stale-while-revalidate=600",
+    },
+  });
 }
 
 export async function GET() {
   try {
     const headers: Record<string, string> = {
       Accept: "application/vnd.github.v3+json",
-      "User-Agent": "Ryno-Music-Web/1.0",
+      "User-Agent": "Ryno-Music-Web/2.0",
     };
 
     const token = process.env.GH_RELEASE_TOKEN || process.env.GITHUB_TOKEN;
@@ -113,138 +177,72 @@ export async function GET() {
       headers.Authorization = `token ${token}`;
     }
 
-    const res = await fetch(GITHUB_RELEASES_API, {
+    // 1. Try /releases/latest first
+    const latestRes = await fetch(GITHUB_LATEST_API, {
       headers,
-      next: { revalidate: 60 },
+      next: { revalidate: 300 },
     });
 
-    if (!res.ok) {
-      // If GitHub is rate-limited or fails, return last successful release if available
-      if (lastSuccessfulRelease) {
-        return NextResponse.json({
-          ...lastSuccessfulRelease,
-          cached: true,
-          rateLimited: res.status === 403,
-        });
+    if (latestRes.ok) {
+      const latestRelease = (await latestRes.json()) as GithubReleaseItem;
+      const latestApk = findBestApkAsset(latestRelease.assets || [], latestRelease.tag_name);
+      if (latestApk) {
+        const payload = buildPayloadFromRelease(latestRelease, latestApk);
+        lastSuccessfulRelease = payload;
+        return respondWithCacheHeaders(payload);
       }
-
-      return NextResponse.json(
-        {
-          error: "Failed to fetch releases from GitHub",
-          status: res.status,
-          downloadUrl: DEFAULT_FALLBACK_URL,
-          fallbackUrl: DEFAULT_FALLBACK_URL,
-        },
-        { status: res.status }
-      );
     }
 
-    const data = await res.json();
+    // 2. Fallback to /releases list (handles prereleases or latest release without APK yet)
+    const listRes = await fetch(GITHUB_RELEASES_API, {
+      headers,
+      next: { revalidate: 300 },
+    });
+
+    if (!listRes.ok) {
+      if (lastSuccessfulRelease) {
+        return respondWithCacheHeaders({ ...lastSuccessfulRelease, cached: true });
+      }
+      return respondWithCacheHeaders(emptyFallbackPayload());
+    }
+
+    const data = await listRes.json();
     if (!Array.isArray(data) || data.length === 0) {
       if (lastSuccessfulRelease) {
-        return NextResponse.json({ ...lastSuccessfulRelease, cached: true });
+        return respondWithCacheHeaders({ ...lastSuccessfulRelease, cached: true });
       }
-      return NextResponse.json(
-        {
-          error: "No releases found in repository",
-          downloadUrl: DEFAULT_FALLBACK_URL,
-          fallbackUrl: DEFAULT_FALLBACK_URL,
-        },
-        { status: 404 }
-      );
+      return respondWithCacheHeaders(emptyFallbackPayload());
     }
 
-    // 1. Filter out draft and prerelease releases (only published stable releases)
-    const stableReleases = (data as GithubReleaseItem[]).filter(
-      (r) => !r.draft && !r.prerelease
-    );
+    const nonDraftReleases = (data as GithubReleaseItem[]).filter((r) => !r.draft);
+    const stableReleases = nonDraftReleases.filter((r) => !r.prerelease);
+    const candidates = stableReleases.length > 0 ? stableReleases : nonDraftReleases;
 
-    if (stableReleases.length === 0) {
-      if (lastSuccessfulRelease) {
-        return NextResponse.json({ ...lastSuccessfulRelease, cached: true });
-      }
-      return NextResponse.json(
-        {
-          error: "No stable published releases found",
-          downloadUrl: DEFAULT_FALLBACK_URL,
-          fallbackUrl: DEFAULT_FALLBACK_URL,
-        },
-        { status: 404 }
-      );
+    if (candidates.length === 0) {
+      return respondWithCacheHeaders(emptyFallbackPayload());
     }
 
-    // 2. Sort releases chronologically by published date descending (latest first)
-    stableReleases.sort(
+    candidates.sort(
       (a, b) =>
         new Date(b.published_at).getTime() - new Date(a.published_at).getTime()
     );
 
-    // 3. Find the most recently published release that has a valid APK asset
-    let targetRelease = stableReleases[0];
-    let chosenApkAsset = findBestApkAsset(targetRelease.assets || [], targetRelease.tag_name);
-
-    if (!chosenApkAsset) {
-      // If the latest release doesn't have an APK yet (e.g. still uploading),
-      // look for the newest release that does have one
-      for (let i = 1; i < stableReleases.length; i++) {
-        const candidateAsset = findBestApkAsset(
-          stableReleases[i].assets || [],
-          stableReleases[i].tag_name
-        );
-        if (candidateAsset) {
-          targetRelease = stableReleases[i];
-          chosenApkAsset = candidateAsset;
-          break;
-        }
+    for (const rel of candidates) {
+      const apkAsset = findBestApkAsset(rel.assets || [], rel.tag_name);
+      if (apkAsset) {
+        const payload = buildPayloadFromRelease(rel, apkAsset);
+        lastSuccessfulRelease = payload;
+        return respondWithCacheHeaders(payload);
       }
     }
 
-    // Official browser_download_url from GitHub
-    const downloadUrl =
-      chosenApkAsset?.browser_download_url ||
-      targetRelease.html_url ||
-      DEFAULT_FALLBACK_URL;
-
-    const payload: CachedPayload = {
-      tag: targetRelease.tag_name,
-      name: targetRelease.name || `Ryno Music ${targetRelease.tag_name}`,
-      body: targetRelease.body,
-      publishedAt: targetRelease.published_at,
-      htmlUrl: targetRelease.html_url,
-      apk: chosenApkAsset
-        ? {
-            name: chosenApkAsset.name || `Ryno Music ${targetRelease.tag_name}.apk`,
-            size: chosenApkAsset.size || 0,
-            downloadCount: chosenApkAsset.download_count || 0,
-            downloadUrl: chosenApkAsset.browser_download_url || downloadUrl,
-          }
-        : null,
-      downloadUrl,
-      cached: false,
-      timestamp: Date.now(),
-    };
-
-    // Update in-memory fallback
-    lastSuccessfulRelease = payload;
-
-    return NextResponse.json(payload);
-  } catch (err: unknown) {
+    // Release exists, no .apk asset attached yet
+    const fallbackFromRelease = buildPayloadFromRelease(candidates[0], null);
+    return respondWithCacheHeaders(fallbackFromRelease);
+  } catch {
     if (lastSuccessfulRelease) {
-      return NextResponse.json({
-        ...lastSuccessfulRelease,
-        cached: true,
-        errorRecovery: true,
-      });
+      return respondWithCacheHeaders({ ...lastSuccessfulRelease, cached: true });
     }
-
-    const message = err instanceof Error ? err.message : String(err);
-    return NextResponse.json(
-      {
-        error: message,
-        downloadUrl: DEFAULT_FALLBACK_URL,
-        fallbackUrl: DEFAULT_FALLBACK_URL,
-      },
-      { status: 500 }
-    );
+    return respondWithCacheHeaders(emptyFallbackPayload());
   }
 }

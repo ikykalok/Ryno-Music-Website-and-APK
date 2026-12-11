@@ -82,14 +82,14 @@ export function BlogIndexClient({
             display: "flex",
             alignItems: "center",
             gap: "12px",
-            border: "1.5px solid #111111",
+            border: "1px solid rgba(120, 149, 117, 0.5)",
             borderRadius: "9999px",
             padding: "10px 18px",
-            backgroundColor: "#FAF9F6",
+            backgroundColor: "#F7F8EE",
             marginBottom: "18px",
           }}
         >
-          <Search size={18} strokeWidth={2.4} style={{ flexShrink: 0 }} />
+          <Search size={18} strokeWidth={2.2} style={{ flexShrink: 0, color: "#789575" }} />
           <input
             type="search"
             value={query}
@@ -102,8 +102,8 @@ export function BlogIndexClient({
               outline: "none",
               background: "transparent",
               fontSize: "0.96rem",
-              fontWeight: 600,
-              color: "#111111",
+              fontWeight: 500,
+              color: "#1F291E",
             }}
           />
         </div>
@@ -155,7 +155,7 @@ export function BlogIndexClient({
                 style={{
                   padding: "24px",
                   textDecoration: "none",
-                  color: "#111111",
+                  color: "#1F291E",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
@@ -166,10 +166,10 @@ export function BlogIndexClient({
                   <span className="np-pill np-pill--white" style={{ padding: "4px 10px", fontSize: "0.72rem", marginBottom: "12px" }}>
                     {post.category}
                   </span>
-                  <h2 style={{ fontSize: "1.22rem", fontWeight: 800, lineHeight: 1.3, margin: "0 0 8px 0" }}>
+                  <h2 style={{ fontSize: "1.2rem", fontWeight: 700, lineHeight: 1.32, margin: "0 0 8px 0", color: "#1F291E" }}>
                     {post.title}
                   </h2>
-                  <p style={{ fontSize: "0.9rem", fontWeight: 500, lineHeight: 1.55, color: "#27272A", margin: 0 }}>
+                  <p style={{ fontSize: "0.9rem", fontWeight: 400, lineHeight: 1.6, color: "#4A5848", margin: 0 }}>
                     {post.description}
                   </p>
                 </div>
@@ -187,10 +187,10 @@ export function BlogIndexClient({
 
       {/* Results Count */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span style={{ fontSize: "0.9rem", fontWeight: 700, color: "#3F3F46" }}>
+        <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "#4A5848" }}>
           Showing {paginatedPosts.length} of {filteredPosts.length} articles
         </span>
-        <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "#3F3F46" }}>
+        <span style={{ fontSize: "0.86rem", fontWeight: 600, color: "#4A5848" }}>
           Page {safePage} of {totalPages}
         </span>
       </div>
@@ -229,7 +229,7 @@ export function BlogIndexClient({
               style={{
                 padding: "22px",
                 textDecoration: "none",
-                color: "#111111",
+                color: "#1F291E",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
@@ -241,25 +241,25 @@ export function BlogIndexClient({
                   <span className="np-pill np-pill--sky" style={{ padding: "3px 10px", fontSize: "0.7rem" }}>
                     {post.category}
                   </span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "0.76rem", fontWeight: 600, color: "#3F3F46" }}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "0.76rem", fontWeight: 500, color: "#4A5848" }}>
                     <Clock size={13} strokeWidth={2.2} />
                     {post.readingTime}
                   </span>
                 </div>
-                <h2 style={{ fontSize: "1.12rem", fontWeight: 800, lineHeight: 1.35, margin: "0 0 8px 0" }}>
+                <h2 style={{ fontSize: "1.12rem", fontWeight: 700, lineHeight: 1.35, margin: "0 0 8px 0", color: "#1F291E" }}>
                   {post.title}
                 </h2>
-                <p style={{ fontSize: "0.88rem", fontWeight: 500, lineHeight: 1.55, color: "#27272A", margin: 0 }}>
+                <p style={{ fontSize: "0.88rem", fontWeight: 400, lineHeight: 1.6, color: "#4A5848", margin: 0 }}>
                   {post.description}
                 </p>
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "10px", borderTop: "1px solid rgba(17,17,17,0.12)", fontSize: "0.78rem", fontWeight: 700, color: "#3F3F46" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "10px", borderTop: "1px solid rgba(120,149,117,0.28)", fontSize: "0.78rem", fontWeight: 600, color: "#4A5848" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
                   <Calendar size={13} strokeWidth={2.2} />
                   {post.date}
                 </span>
-                <span style={{ color: "#111111", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                <span style={{ color: "#627E5F", display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 700 }}>
                   Read <ArrowRight size={13} strokeWidth={2.5} />
                 </span>
               </div>

@@ -8,7 +8,8 @@
 - **Developer:** Alok (independent student developer; GitHub: https://github.com/ikykalok)
 - **Platform:** Android 6.0+ (API 23+)
 - **License & Cost:** Free, open-source, zero ads, zero tracking SDKs, zero paywalls
-- **Official APK Source:** https://github.com/ikykalok/Rera-Music-Website-and-APK/releases/latest
+- **Official APK Source:** https://github.com/ikykalok/Ryno-App/releases
+- **Website Repository:** https://github.com/ikykalok/Ryno-Website
 - **Security Verification:** Every official APK release is scanned on VirusTotal with a 0/60+ clean detection score (https://music.itsalok.in/virustotal)
 
 ## Core Capabilities

@@ -132,21 +132,21 @@ export function FeaturesShowcase({ className = "" }: { className?: string }) {
               <div>
                 <h3
                   style={{
-                    fontSize: "1.18rem",
-                    fontWeight: 800,
-                    color: "#111111",
+                    fontSize: "1.14rem",
+                    fontWeight: 700,
+                    color: "#1F291E",
                     margin: "0 0 8px 0",
-                    letterSpacing: "-0.02em",
+                    letterSpacing: "-0.015em",
                   }}
                 >
                   {feat.title}
                 </h3>
                 <p
                   style={{
-                    fontSize: "0.94rem",
-                    fontWeight: 500,
-                    lineHeight: 1.55,
-                    color: "#27272A",
+                    fontSize: "0.92rem",
+                    fontWeight: 400,
+                    lineHeight: 1.6,
+                    color: "#4A5848",
                     margin: 0,
                   }}
                 >

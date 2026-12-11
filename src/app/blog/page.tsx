@@ -80,7 +80,7 @@ export default function BlogIndexPage() {
     <>
       <SiteNav />
       <main
-        className="neo-pastel-scope"
+        className="sage-redesign-scope neo-pastel-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -103,12 +103,10 @@ export default function BlogIndexPage() {
 
           {/* Blog Hero Banner */}
           <div
-            className="np-card np-card--major np-card--yellow"
+            className="np-card np-card--major"
             style={{
               padding: "clamp(24px, 4vw, 44px)",
               marginBottom: "32px",
-              backgroundImage: "radial-gradient(rgba(17, 17, 17, 0.08) 1.25px, transparent 1.25px)",
-              backgroundSize: "18px 18px",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>
