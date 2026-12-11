@@ -1141,7 +1141,7 @@ customElements.define('site-footer', SiteFooter);
       'a.menu-link[href*="releases"]',
       'a[data-download-apk]',
       'a[href*="Ryno-App/releases"]',
-      'a[href*="Ryno-App/releases"]',
+      'a[href*="Rera-Music-Website-and-APK/releases"]',
       'a[href*="Tera-Music-apk"]',
       'a[href*="github.com"][href*="/releases"]'
     ];

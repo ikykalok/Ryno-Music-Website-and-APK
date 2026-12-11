@@ -15,7 +15,7 @@
  *   --version <ver>     Version number, e.g. 1.4.8 (required)
  *   --notes <notes>     Optional custom changelog notes
  *   --token <token>     Optional GitHub token (defaults to GH_RELEASE_TOKEN env var)
- *   --repo <owner/repo> Default: ikykalok/Rera-Music-Website-and-APK
+ *   --repo <owner/repo> Default: ikykalok/Ryno-App
  * ════════════════════════════════════════════════════════════════════════
  */
 
@@ -24,7 +24,7 @@ const path = require('path');
 const https = require('https');
 const crypto = require('crypto');
 
-const REPO_DEFAULT = 'ikykalok/Rera-Music-Website-and-APK';
+const REPO_DEFAULT = 'ikykalok/Ryno-App';
 
 function parseArgs() {
   const args = process.argv.slice(2);

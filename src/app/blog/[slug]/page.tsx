@@ -154,7 +154,7 @@ export default async function BlogPostPage({
     <>
       <SiteNav />
       <main
-        className="sky-atelier-scope"
+        className="sage-redesign-scope neo-pastel-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",

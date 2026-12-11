@@ -8,15 +8,18 @@ import { FeaturesShowcase } from "@/components/FeaturesShowcase";
 import { FaqShowcase } from "@/components/FaqShowcase";
 import { SupportSection } from "@/components/SupportSection";
 import { HOMEPAGE_FAQS } from "@/data/faqs";
+import { getLatestApkSummary } from "@/lib/github-release";
 import {
+  APP_REPO_URL,
   AUTHOR_PERSON,
-  LATEST_VERSION,
-  RELEASES_LATEST_URL,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site-config";
 
-export default function Home() {
+export const revalidate = 300;
+
+export default async function Home() {
+  const apkSummary = await getLatestApkSummary();
   const homeJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -46,8 +49,9 @@ export default function Home() {
         url: SITE_URL,
         operatingSystem: "Android 6.0+",
         applicationCategory: "MusicApplication",
-        softwareVersion: LATEST_VERSION,
-        downloadUrl: RELEASES_LATEST_URL,
+        softwareVersion: apkSummary.version,
+        downloadUrl: apkSummary.downloadUrl,
+        codeRepository: APP_REPO_URL,
         isAccessibleForFree: true,
         image: `${SITE_URL}/assets/app-icon.png`,
         screenshot: [
@@ -109,10 +113,10 @@ export default function Home() {
         <StorySection />
       </div>
 
-      {/* STAGE 2: SKY SERIF ATELIER HOMEPAGE STREAM */}
-      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .sky-atelier-scope */}
+      {/* STAGE 2: PALE SAGE IVORY & MUTED FOREST SAGE HOMEPAGE STREAM */}
+      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .sage-redesign-scope */}
       <div
-        className="homepage-content-stream sky-atelier-scope"
+        className="homepage-content-stream sage-redesign-scope neo-pastel-scope"
         style={{
           position: "relative",
           zIndex: 20,

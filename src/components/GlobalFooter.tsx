@@ -5,11 +5,11 @@ import Link from "next/link";
 export function GlobalFooter() {
   return (
     <footer
-      className="sky-atelier-scope"
+      className="sage-redesign-scope neo-pastel-scope"
       role="contentinfo"
       style={{
-        backgroundColor: "#71B7F4",
-        borderTop: "1px solid rgba(255, 255, 255, 0.45)",
+        backgroundColor: "#E5E8CE",
+        borderTop: "1px solid rgba(120, 149, 117, 0.45)",
         padding: "28px 24px",
         width: "100%",
       }}
