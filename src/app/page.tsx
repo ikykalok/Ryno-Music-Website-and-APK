@@ -109,10 +109,10 @@ export default function Home() {
         <StorySection />
       </div>
 
-      {/* STAGE 2: PALE SAGE IVORY & MUTED FOREST SAGE HOMEPAGE STREAM */}
-      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .sage-redesign-scope */}
+      {/* STAGE 2: SKY SERIF ATELIER HOMEPAGE STREAM */}
+      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .sky-atelier-scope */}
       <div
-        className="homepage-content-stream sage-redesign-scope neo-pastel-scope"
+        className="homepage-content-stream sky-atelier-scope"
         style={{
           position: "relative",
           zIndex: 20,

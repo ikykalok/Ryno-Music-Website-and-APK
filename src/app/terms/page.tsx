@@ -104,7 +104,7 @@ export default function TermsPage() {
       />
       <SiteNav />
       <main
-        className="sage-redesign-scope neo-pastel-scope"
+        className="sky-atelier-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",

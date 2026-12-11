@@ -7,6 +7,7 @@ import "@/styles/dvd-section.css";
 import "@/styles/liquid-glass.css";
 import "@/styles/neo-brutalism.css";
 import "@/styles/sage-theme.css";
+import "@/styles/sky-atelier.css";
 import { TrailerLightbox } from "@/components/TrailerLightbox";
 import { RuntimeLoader } from "@/components/RuntimeLoader";
 import { CustomScrollbar } from "@/components/CustomScrollbar";
