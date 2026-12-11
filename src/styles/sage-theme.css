@@ -1,0 +1,358 @@
+/* ============================================================================
+   RYNO MUSIC — PALE SAGE IVORY (#E5E8CE) & MUTED FOREST SAGE (#789575)
+   Strictly scoped to .sage-redesign-scope so Loading Screen, Hero, and DVD
+   sections remain 100% untouched.
+   ============================================================================ */
+
+.sage-redesign-scope {
+  --sage-canvas: #E5E8CE;
+  --sage-accent: #789575;
+  --sage-accent-hover: #627E5F;
+  --sage-ink: #1F291E;
+  --sage-moss: #4A5848;
+  --sage-surface: #EEF0DC;
+  --sage-surface-elevated: #F2F4E4;
+  --sage-highlight: #F7F8EE;
+  --sage-tint: #D4DEC9;
+  --sage-tint-soft: rgba(120, 149, 117, 0.16);
+  --sage-border: rgba(120, 149, 117, 0.35);
+  --sage-border-strong: #789575;
+
+  background-color: var(--sage-canvas);
+  color: var(--sage-ink);
+  font-family: var(--font-ui-sans, "Manrope", -apple-system, BlinkMacSystemFont, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sage-redesign-scope *,
+.sage-redesign-scope *::before,
+.sage-redesign-scope *::after {
+  box-sizing: border-box;
+}
+
+/* ── Sections & Containers ─────────────────────────────────────────────── */
+.sage-redesign-scope .np-section {
+  padding: clamp(56px, 7vw, 96px) 24px;
+  background-color: var(--sage-canvas);
+  position: relative;
+}
+
+.sage-redesign-scope .np-section--first {
+  padding-top: clamp(48px, 6vw, 84px);
+}
+
+.sage-redesign-scope .np-section--alt {
+  background-color: var(--sage-canvas);
+}
+
+.sage-redesign-scope .np-container {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.sage-redesign-scope .np-container--narrow {
+  max-width: 880px;
+}
+
+/* ── Typography ────────────────────────────────────────────────────────── */
+.sage-redesign-scope .np-title {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--sage-ink);
+  margin: 0;
+}
+
+.sage-redesign-scope .np-subtitle {
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--sage-moss);
+  margin: 0;
+}
+
+.sage-redesign-scope .np-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ── Cards (Elevated Sage-Ivory Surfaces) ──────────────────────────────── */
+.sage-redesign-scope .np-card {
+  background-color: var(--sage-surface);
+  border: 1px solid var(--sage-border);
+  border-radius: 22px;
+  box-shadow: 0 2px 12px rgba(31, 41, 30, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.sage-redesign-scope .np-card--major {
+  background-color: var(--sage-surface-elevated);
+  border: 1.5px solid var(--sage-border-strong);
+  border-radius: 26px;
+  box-shadow: 0 6px 24px rgba(31, 41, 30, 0.06);
+}
+
+.sage-redesign-scope .np-card--interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--sage-border-strong);
+  background-color: var(--sage-surface-elevated);
+  box-shadow: 0 10px 26px rgba(31, 41, 30, 0.08);
+}
+
+/* Harmonized surface variants — all strictly Pale Sage Ivory / Muted Forest Sage */
+.sage-redesign-scope .np-card--white,
+.sage-redesign-scope .np-card--yellow,
+.sage-redesign-scope .np-card--mint,
+.sage-redesign-scope .np-card--sky,
+.sage-redesign-scope .np-card--peach,
+.sage-redesign-scope .np-card--lavender,
+.sage-redesign-scope .np-card--cream-yellow,
+.sage-redesign-scope .np-card--blush {
+  background-color: var(--sage-surface);
+  border-color: var(--sage-border);
+}
+
+.sage-redesign-scope .np-card--major.np-card--yellow,
+.sage-redesign-scope .np-card--major.np-card--mint,
+.sage-redesign-scope .np-card--major.np-card--lavender,
+.sage-redesign-scope .np-card--major.np-card--sky {
+  background-color: var(--sage-surface-elevated);
+  border-color: var(--sage-border-strong);
+}
+
+.sage-redesign-scope .np-card--cream-yellow {
+  background-color: var(--sage-highlight);
+  border-color: var(--sage-border-strong);
+}
+
+/* ── Pills & Badges ────────────────────────────────────────────────────── */
+.sage-redesign-scope .np-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--sage-border);
+  background-color: var(--sage-highlight);
+  color: var(--sage-ink);
+  line-height: 1.2;
+}
+
+.sage-redesign-scope .np-pill--white {
+  background-color: var(--sage-highlight);
+  color: var(--sage-ink);
+  border-color: var(--sage-border);
+}
+
+.sage-redesign-scope .np-pill--mint,
+.sage-redesign-scope .np-pill--yellow,
+.sage-redesign-scope .np-pill--sky,
+.sage-redesign-scope .np-pill--lavender {
+  background-color: var(--sage-tint);
+  color: var(--sage-ink);
+  border-color: var(--sage-border-strong);
+}
+
+.sage-redesign-scope .np-pill--dark {
+  background-color: var(--sage-ink);
+  color: var(--sage-highlight);
+  border-color: var(--sage-ink);
+}
+
+/* ── Icon Boxes ────────────────────────────────────────────────────────── */
+.sage-redesign-scope .np-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background-color: var(--sage-tint-soft);
+  border: 1px solid var(--sage-border);
+  color: var(--sage-accent-hover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.sage-redesign-scope .np-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid var(--sage-accent);
+  background-color: var(--sage-accent);
+  color: #F7F8EE;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.sage-redesign-scope .np-btn:hover {
+  background-color: var(--sage-accent-hover);
+  border-color: var(--sage-accent-hover);
+  transform: translateY(-1px);
+}
+
+.sage-redesign-scope .np-btn--white,
+.sage-redesign-scope .np-btn--mint {
+  background-color: var(--sage-highlight);
+  color: var(--sage-ink);
+  border-color: var(--sage-border-strong);
+}
+
+.sage-redesign-scope .np-btn--white:hover,
+.sage-redesign-scope .np-btn--mint:hover {
+  background-color: var(--sage-tint);
+  border-color: var(--sage-accent-hover);
+}
+
+.sage-redesign-scope .np-btn-icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 9999px;
+}
+
+/* ── Grids ─────────────────────────────────────────────────────────────── */
+.sage-redesign-scope .np-intro-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.sage-redesign-scope .np-bento-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sage-redesign-scope .np-bento-mini {
+  background-color: var(--sage-highlight);
+  border: 1px solid var(--sage-border);
+  border-radius: 18px;
+  padding: 18px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sage-redesign-scope .np-bento-mini:hover {
+  transform: translateY(-2px);
+  border-color: var(--sage-border-strong);
+}
+
+.sage-redesign-scope .np-features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sage-redesign-scope .np-support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ── Screenshot Marquee ────────────────────────────────────────────────── */
+.sage-redesign-scope .np-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 28px 0 16px;
+}
+
+.sage-redesign-scope .np-marquee-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  will-change: transform;
+}
+
+.sage-redesign-scope .np-marquee-fade-left,
+.sage-redesign-scope .np-marquee-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(32px, 6vw, 96px);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.sage-redesign-scope .np-marquee-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--sage-canvas), rgba(229, 232, 206, 0));
+}
+
+.sage-redesign-scope .np-marquee-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--sage-canvas), rgba(229, 232, 206, 0));
+}
+
+.sage-redesign-scope .np-phone-slim {
+  width: 228px;
+  flex-shrink: 0;
+  padding: 8px;
+  border-radius: 34px;
+  background-color: var(--sage-ink);
+  border: 1.5px solid var(--sage-border-strong);
+  box-shadow: 0 12px 28px rgba(31, 41, 30, 0.14);
+  transform: rotate(-1.5deg);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.sage-redesign-scope .np-phone-slim:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.sage-redesign-scope .np-phone-slim:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 18px 36px rgba(31, 41, 30, 0.2);
+}
+
+.sage-redesign-scope .np-phone-slim-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 26px;
+  overflow: hidden;
+  background-color: #111611;
+}
+
+.sage-redesign-scope .np-phone-punchhole {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: #0b0e0b;
+  z-index: 3;
+}
+
+/* ── Responsive Breakpoints ────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .sage-redesign-scope .np-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sage-redesign-scope .np-intro-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .sage-redesign-scope .np-support-grid {
+    grid-template-columns: 1fr;
+  }
+  .sage-redesign-scope .np-features-grid {
+    grid-template-columns: 1fr;
+  }
+}
